@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="description" content="Diretório de Privilégios do RPG Marvel's Terra Axial."/>
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0"/>
+<title>Marvel’s Terra Axial — Privilégios</title>
+<link rel="icon" href="https://i.imgur.com/yiuD6Ad.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --side:268px;--bg:#060306;--panel:#0d080d;--line:rgba(255,255,255,.11);
+  --red:#ef1f37;--red2:#7a0f27;--paper:#eee7e7;--muted:#a59ca4;
+  --cyan:#67e7ff;--amber:#ffc56d;--green:#79ffb0;--violet:#ad9aff;
+  --ease:cubic-bezier(.22,.8,.25,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);overflow-x:hidden}
+body{margin:0;min-height:100vh;color:var(--paper);background:
+radial-gradient(circle at 76% 8%,rgba(97,68,145,.15),transparent 28%),
+radial-gradient(circle at 10% 72%,rgba(239,31,55,.10),transparent 30%),
+linear-gradient(145deg,#070307,#0b050b 54%,#030203);
+font-family:Oswald,Arial,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);
+background-size:44px 44px;transform:perspective(900px) rotateX(58deg) scale(1.45);transform-origin:50% 100%;opacity:.42}
+body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.11;
+background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(255,255,255,.18) 4px),
+radial-gradient(circle at center,transparent 30%,rgba(0,0,0,.55) 100%);mix-blend-mode:soft-light}
+.noise{position:fixed;inset:0;z-index:299;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+#network{position:fixed;inset:0;z-index:-2;width:100%;height:100%;opacity:.24;pointer-events:none}
+.app-shell{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;z-index:100;width:var(--side);display:flex;flex-direction:column;overflow:hidden;border-right:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(56,6,25,.98),rgba(10,3,9,.99) 43%,rgba(3,2,4,.995));box-shadow:26px 0 65px rgba(0,0,0,.5)}
+.sidebar::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background:repeating-linear-gradient(180deg,transparent 0 19px,rgba(255,28,54,.08) 20px);animation:sideData 13s linear infinite}
+.sidebar::after{content:"";position:absolute;top:-30%;right:0;width:2px;height:30%;background:linear-gradient(transparent,var(--red),transparent);box-shadow:0 0 20px var(--red);animation:sideScan 6s ease-in-out infinite}
+.brand{position:relative;display:grid;place-items:center;min-height:178px;padding:24px 20px 18px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand img{width:175px;max-width:100%;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.brand-code{position:absolute;right:18px;bottom:9px;color:#82757f;font:8px "Share Tech Mono",monospace;letter-spacing:.16em}
+.nav-title{margin:18px 22px 8px;color:#786d76;font:8px "Share Tech Mono",monospace;letter-spacing:.24em;text-transform:uppercase}
+.nav-list{list-style:none;margin:0;padding:0 14px}
+.nav-list li{margin:2px 0}
+.nav-link{position:relative;display:grid;grid-template-columns:26px 1fr 10px;gap:4px;align-items:center;min-height:46px;padding:0 11px;color:#a9a2a8;text-decoration:none;text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:.04em;border:1px solid transparent;transition:.25s}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.025)}
+.nav-link.is-active{color:#fff;border-color:rgba(239,31,55,.45);background:linear-gradient(90deg,rgba(239,31,55,.16),transparent);box-shadow:inset 3px 0 0 var(--red)}
+.nav-index{color:#726872;font:7px "Share Tech Mono",monospace}
+.nav-pulse{width:5px;height:5px;border-radius:50%;background:#69616a}
+.nav-link.is-active .nav-pulse{background:var(--green);box-shadow:0 0 12px var(--green)}
+.sidebar-meta{margin-top:auto;padding:18px 20px 22px;border-top:1px solid rgba(255,255,255,.12);color:#756c74;font:8px/1.65 "Share Tech Mono",monospace;text-transform:uppercase}
+.sidebar-meta strong{display:block;color:var(--green);margin-bottom:4px}
+.main{margin-left:var(--side);min-width:0;padding:0 clamp(30px,3vw,52px) 64px 24px}
+.frame{width:min(100%,1080px);min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:112px;border-bottom:1px solid rgba(255,255,255,.12)}
+.eyebrow{margin:0 0 2px;color:var(--red);font:8px "Share Tech Mono",monospace;letter-spacing:.22em;text-transform:uppercase}
+.page-title{margin:0;font:600 clamp(42px,5vw,62px)/.85 Teko,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.status-bank{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+.status-tag{display:inline-flex;align-items:center;min-height:27px;padding:0 10px;border:1px solid rgba(255,255,255,.12);font:7px "Share Tech Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.status-tag.red{color:#ff6a7b;border-color:rgba(239,31,55,.4)}.status-tag.amber{color:var(--amber)}.status-tag.green{color:var(--green)}
+.mobile-trigger{display:none;width:42px;height:42px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#fff}
+.mobile-trigger::before{content:"☰";font-size:18px}
+.hero{position:relative;overflow:hidden;margin-top:20px;padding:clamp(34px,5vw,60px);border:1px solid rgba(255,255,255,.13);background:linear-gradient(118deg,rgba(19,7,16,.96),rgba(8,5,10,.93));clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+radial-gradient(circle at 82% 38%,rgba(103,231,255,.12),transparent 22%),
+linear-gradient(105deg,rgba(239,31,55,.11),transparent 46%),
+repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.018) 40px)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:44px;align-items:center}
+.hero-code{display:inline-flex;padding:7px 10px;border:1px solid rgba(103,231,255,.32);color:var(--cyan);font:8px "Share Tech Mono",monospace;letter-spacing:.14em}
+.hero h2{margin:19px 0 14px;max-width:680px;font:600 clamp(68px,7vw,104px)/.76 Teko,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.hero h2 span{display:block;color:var(--red);text-shadow:0 0 28px rgba(239,31,55,.22)}
+.hero-copy>p{max-width:700px;margin:0;color:#b9b1b8;font-size:13px;line-height:1.9;text-align:justify}
+.hero-register{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
+.hero-orbit{position:relative;width:280px;height:280px;justify-self:end}
+.orbit-ring{position:absolute;inset:0;border:1px solid rgba(103,231,255,.28);border-radius:50%;animation:spin 16s linear infinite}
+.orbit-ring.r2{inset:30px;border-color:rgba(173,154,255,.32);animation-direction:reverse;animation-duration:12s}
+.orbit-ring.r3{inset:72px;border-color:rgba(239,31,55,.45);animation-duration:8s}
+.orbit-core{position:absolute;inset:92px;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,#1a0a14,#070407);clip-path:polygon(50% 0,88% 20%,100% 62%,72% 100%,28% 100%,0 62%,12% 20%);box-shadow:0 0 45px rgba(239,31,55,.15)}
+.orbit-core strong{font:600 50px/.8 Teko,sans-serif}.orbit-core span{color:#ff7282;font:6px "Share Tech Mono",monospace;letter-spacing:.14em}
+.orbit-node{position:absolute;padding:6px 8px;border:1px solid rgba(255,255,255,.12);background:#070407;font:7px "Share Tech Mono",monospace;letter-spacing:.12em}
+.orbit-node.n1{top:18px;right:-4px;color:var(--cyan)}.orbit-node.n2{bottom:34px;left:-13px;color:var(--amber)}.orbit-node.n3{top:120px;right:-29px;color:var(--green)}
+.directory{width:min(100%,900px);margin-top:34px}
+.directory-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:24px;align-items:end;padding:0 0 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.section-code{color:var(--red);font:8px "Share Tech Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+.directory-head h2{margin:4px 0 0;font:600 clamp(46px,5vw,68px)/.82 Teko,sans-serif;text-transform:uppercase}
+.directory-head p{margin:0;color:#918890;font-size:11px;line-height:1.75;text-align:justify}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+.search-box{position:relative}
+.search-box input{width:100%;height:48px;padding:0 17px 0 44px;color:#fff;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);outline:none;font:11px "Share Tech Mono",monospace}
+.search-box::before{content:"⌕";position:absolute;left:16px;top:12px;color:var(--cyan);font-size:18px}
+.search-box input:focus{border-color:rgba(103,231,255,.5);box-shadow:0 0 25px rgba(103,231,255,.06)}
+.filter-bank{display:flex;flex-wrap:wrap;gap:7px}
+.filter-bank button{min-height:32px;padding:0 11px;border:1px solid rgba(255,255,255,.1);color:#8f878e;background:rgba(255,255,255,.015);font:7px "Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.09em;cursor:pointer}
+.filter-bank button:hover,.filter-bank button.is-active{color:#fff;border-color:rgba(239,31,55,.48);background:rgba(239,31,55,.08)}
+.results-line{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:#756d74;font:7px "Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.12em}
+.category-block{--accent:var(--cyan);--soft:rgba(103,231,255,.10);width:min(100%,860px);margin-top:30px;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);background:linear-gradient(145deg,rgba(12,7,12,.95),rgba(5,3,6,.98));clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));overflow:hidden}
+.theme-red{--accent:var(--red);--soft:rgba(239,31,55,.11)}.theme-green{--accent:var(--green);--soft:rgba(121,255,176,.08)}.theme-amber{--accent:var(--amber);--soft:rgba(255,197,109,.09)}.theme-violet{--accent:var(--violet);--soft:rgba(173,154,255,.10)}.theme-cyan{--accent:var(--cyan);--soft:rgba(103,231,255,.09)}
+.category-header{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:22px 24px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(90deg,var(--soft),transparent)}
+.category-mark{display:grid;place-items:center;width:52px;height:52px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);font:600 28px Teko,sans-serif;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.category-code{color:var(--accent);font:7px "Share Tech Mono",monospace;letter-spacing:.17em}
+.category-header h2{margin:3px 0 1px;font:600 clamp(31px,4vw,44px)/.9 Teko,sans-serif;text-transform:uppercase}
+.category-header p{margin:0;color:#8e858d;font:8px "Share Tech Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.category-count{padding:7px 10px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font:7px "Share Tech Mono",monospace;text-transform:uppercase}
+.category-intro{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:17px 24px;border-bottom:1px solid rgba(255,255,255,.06)}
+.category-intro p{max-width:660px;margin:0;color:#999098;font-size:10px;line-height:1.8;text-align:justify}
+.category-link,.legacy-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 13px;color:#fff;text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 48%,transparent);background:var(--soft);font:7px "Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.09em;white-space:nowrap}
+.category-list{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 18px 22px}
+.privilege-card{position:relative;width:min(100%,760px);overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 32%,rgba(255,255,255,.08));background:linear-gradient(145deg,rgba(18,10,17,.97),rgba(6,4,7,.99));clip-path:polygon(0 16px,16px 0,calc(100% - 32px) 0,calc(100% - 18px) 14px,100% 14px,100% calc(100% - 16px),calc(100% - 16px) 100%,20px 100%,8px calc(100% - 12px),0 calc(100% - 12px));transition:transform .28s var(--ease),border-color .28s,box-shadow .28s;isolation:isolate}
+.privilege-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 65%,transparent);box-shadow:0 26px 65px rgba(0,0,0,.42),0 0 26px color-mix(in srgb,var(--accent) 8%,transparent)}
+.privilege-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--soft),transparent 34%),repeating-linear-gradient(90deg,transparent 0 26px,rgba(255,255,255,.015) 27px)}
+.card-scan{position:absolute;left:0;right:0;top:-50px;height:48px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 15%,transparent),transparent);animation:cardScan 8s linear infinite;pointer-events:none}
+.card-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:20px 22px 17px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(90deg,var(--soft),transparent 60%)}
+.card-code{color:color-mix(in srgb,var(--accent) 70%,white 10%);font:7px "Share Tech Mono",monospace;letter-spacing:.12em;padding-top:8px}
+.card-heading{min-width:0}
+.subtitle-tag{display:inline-flex;max-width:100%;padding:6px 9px;color:var(--cyan);border:1px solid rgba(103,231,255,.25);background:rgba(103,231,255,.035);font:7px "Share Tech Mono",monospace;letter-spacing:.09em;text-transform:uppercase;overflow-wrap:anywhere}
+.card-header h3{margin:10px 0 0;font:600 clamp(30px,4vw,43px)/.86 Teko,sans-serif;text-transform:uppercase;letter-spacing:.025em}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.card-tags span{padding:5px 7px;color:color-mix(in srgb,var(--accent) 74%,white 8%);border:1px solid color-mix(in srgb,var(--accent) 27%,transparent);font:6px "Share Tech Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.price-tag{display:inline-flex;align-items:center;justify-content:center;min-height:37px;padding:0 12px;color:var(--amber);border:1px solid rgba(255,197,109,.45);background:rgba(255,197,109,.06);font:8px "Share Tech Mono",monospace;letter-spacing:.09em;text-align:center}
+.card-copy{padding:18px 22px 4px}
+.card-copy p{margin:0 0 14px;color:#b8afb6;font-size:11px;line-height:1.9;text-align:justify}
+.level-system{padding:4px 22px 18px}
+.level-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.level-tab{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;min-height:43px;padding:0 12px;color:#8b838a;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.015);cursor:pointer}
+.level-tab small{font:6px "Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.08em}.level-tab strong{font:600 20px Teko,sans-serif}
+.level-tab:hover,.level-tab.is-active{color:#fff;border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:var(--soft)}.level-tab.is-active strong{color:var(--accent)}
+.level-panes{margin-top:12px}
+.level-pane{display:none;grid-template-columns:54px minmax(0,1fr);gap:15px;padding:17px;border:1px solid color-mix(in srgb,var(--accent) 18%,rgba(255,255,255,.05));background:rgba(0,0,0,.22)}
+.level-pane.is-active{display:grid;animation:fadeIn .25s ease}
+.level-symbol{display:grid;place-items:center;width:50px;height:50px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);font:600 27px Teko,sans-serif;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.level-subtitle{display:block;margin:1px 0 8px;color:var(--violet);font:7px "Share Tech Mono",monospace;letter-spacing:.15em;text-transform:uppercase}
+.level-pane p{margin:0;color:#afa6ad;font-size:10.5px;line-height:1.9;text-align:justify}
+.card-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 22px 16px;border-top:1px solid rgba(255,255,255,.07);color:#6f676e;font:6px "Share Tech Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.empty-state{display:none;margin:30px 0;padding:25px;border:1px solid rgba(239,31,55,.35);color:#aaa1a8;text-align:center;font:9px "Share Tech Mono",monospace;text-transform:uppercase}
+.bottom-readout{display:flex;justify-content:space-between;gap:20px;width:min(100%,900px);margin-top:34px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1);color:#6f676e;font:7px "Share Tech Mono",monospace;text-transform:uppercase}
+.bottom-readout strong{color:var(--red)}
+.overlay{display:none;position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.7)}
+[data-hidden="true"]{display:none!important}
+@keyframes sideData{to{background-position:0 400px}}@keyframes sideScan{0%,100%{transform:translateY(0)}50%{transform:translateY(430%)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes cardScan{to{transform:translateY(1300px)}}@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:1380px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}.hero-orbit{display:none}
+  .frame{width:min(100%,980px)}.directory{width:min(100%,860px)}.category-block{width:min(100%,820px)}.privilege-card{width:min(100%,730px)}
+}
+@media(max-width:1080px){
+  .main{padding-right:24px;padding-left:18px}.directory-head{grid-template-columns:1fr}.frame,.directory,.category-block{width:100%}.privilege-card{width:min(100%,760px)}
+}
+@media(max-width:860px){
+  :root{--side:0px}.sidebar{transform:translateX(-100%);transition:.3s var(--ease)}.sidebar.is-open{transform:none}.overlay.is-open{display:block}
+  .main{margin-left:0;padding:0}.frame{width:100%}.topbar{min-height:76px;padding:0 14px}.mobile-trigger{display:block}
+  .page{padding:16px 14px 72px}.hero{margin-top:0;padding:27px 20px}.directory{margin-top:24px}
+  .status-bank{display:none}.category-header{grid-template-columns:50px minmax(0,1fr)}.category-count{grid-column:2;justify-self:start}
+  .category-intro{align-items:flex-start;flex-direction:column}.category-list{padding:12px}.privilege-card{width:100%}
+}
+@media(min-width:861px){.page{padding-top:20px}}
+@media(max-width:620px){
+  .page{padding-left:10px;padding-right:10px}.hero h2{font-size:64px}.directory-head h2{font-size:48px}
+  .card-header{grid-template-columns:1fr;gap:10px;padding:18px 16px 15px}.card-code{padding-top:0}.price-tag{justify-self:start}
+  .card-copy,.level-system{padding-left:16px;padding-right:16px}.level-tabs{grid-template-columns:1fr}.level-pane{grid-template-columns:1fr}
+  .card-footer{align-items:flex-start;flex-direction:column;padding-left:16px;padding-right:16px}.legacy-button{white-space:normal}
+  .category-header,.category-intro{padding-left:16px;padding-right:16px}.results-line,.bottom-readout{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style id="package-menu-exact">
+/* Menu oficial copiado do template AXIAL.OS das páginas de Pacotes */
+:root{
+  --side:254px;
+  --dim:#8f8a91;
+}
+
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:100;
+  width:var(--side);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border-right:1px solid rgba(255,255,255,.13);
+  background:linear-gradient(
+    180deg,
+    rgba(55,6,24,.97),
+    rgba(9,3,8,.985) 43%,
+    rgba(3,2,4,.995)
+  );
+  box-shadow:30px 0 70px rgba(0,0,0,.5);
+  isolation:isolate;
+}
+
+.sidebar::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:.2;
+  background:
+    linear-gradient(
+      135deg,
+      transparent 0 46%,
+      rgba(255,255,255,.08) 47% 48%,
+      transparent 49%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 19px,
+      rgba(255,28,54,.08) 20px
+    );
+  animation:sideData 13s linear infinite;
+}
+
+.sidebar::after{
+  content:"";
+  position:absolute;
+  top:0;
+  right:-1px;
+  width:3px;
+  height:34%;
+  background:linear-gradient(transparent,var(--red),transparent);
+  box-shadow:0 0 22px var(--red);
+  animation:sideScan 5.8s ease-in-out infinite;
+}
+
+.brand{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:178px;
+  padding:24px 20px 16px;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);
+}
+
+.brand::before,
+.brand::after{
+  content:"";
+  position:absolute;
+  left:20px;
+  right:20px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--red),transparent);
+  opacity:.55;
+}
+
+.brand::before{top:18px}
+.brand::after{bottom:18px}
+
+.brand img{
+  display:block;
+  width:min(100%,208px);
+  max-height:112px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 18px rgba(239,31,55,.24));
+  animation:logoPulse 5.4s ease-in-out infinite;
+}
+
+.brand-fallback{
+  display:none;
+  text-align:center;
+  color:#fff;
+  font:700 34px/1 Teko,sans-serif;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+.brand-code{
+  position:absolute;
+  right:17px;
+  bottom:7px;
+  color:rgba(255,255,255,.42);
+  font:10px/1 "Share Tech Mono",monospace;
+  letter-spacing:.12em;
+}
+
+.nav-title{
+  margin:20px 22px 10px;
+  color:var(--dim);
+  font:11px/1 "Share Tech Mono",monospace;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.nav-list{
+  display:grid;
+  gap:5px;
+  margin:0;
+  padding:0 14px;
+  list-style:none;
+}
+
+.nav-link{
+  position:relative;
+  display:grid;
+  grid-template-columns:28px 1fr 18px;
+  align-items:center;
+  min-height:48px;
+  padding:7px 11px;
+  overflow:hidden;
+  color:rgba(223,227,233,.72);
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:.075em;
+  border:1px solid transparent;
+  clip-path:polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+  transition:.28s ease;
+}
+
+.nav-link::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:0;
+  background:linear-gradient(90deg,rgba(239,31,55,.18),transparent);
+  transform:translateX(-22%);
+  transition:.28s;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.is-active{
+  color:#fff;
+  border-color:rgba(239,31,55,.34);
+}
+
+.nav-link:hover::before,
+.nav-link:focus-visible::before,
+.nav-link.is-active::before{
+  opacity:1;
+  transform:none;
+}
+
+.nav-index{
+  color:rgba(255,255,255,.36);
+  font:10px "Share Tech Mono",monospace;
+}
+
+.nav-pulse{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#5d626a;
+  justify-self:end;
+}
+
+.nav-link.is-active .nav-pulse{
+  background:var(--green);
+  box-shadow:0 0 13px var(--green);
+  animation:pulse 1.7s ease-in-out infinite;
+}
+
+.sidebar-meta{
+  margin-top:auto;
+  padding:18px 20px 22px;
+  border-top:1px solid rgba(255,255,255,.14);
+  color:rgba(255,255,255,.42);
+  font:9px/1.65 "Share Tech Mono",monospace;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+
+.sidebar-meta strong{
+  display:block;
+  color:var(--green);
+  font-weight:400;
+  margin-bottom:4px;
+}
+
+.mobile-trigger{
+  display:none;
+  width:44px;
+  height:44px;
+  padding:0;
+  border:1px solid rgba(239,31,55,.5);
+  background:rgba(8,3,7,.8);
+  color:#fff;
+  font-size:0;
+  clip-path:polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+}
+
+.mobile-trigger span,
+.mobile-trigger::before,
+.mobile-trigger::after{
+  content:"";
+  display:block;
+  width:20px;
+  height:1px;
+  margin:5px auto;
+  background:#fff;
+  transition:.25s;
+}
+
+.mobile-trigger.is-open span{opacity:0}
+.mobile-trigger.is-open::before{transform:translateY(6px) rotate(45deg)}
+.mobile-trigger.is-open::after{transform:translateY(-6px) rotate(-45deg)}
+
+.overlay{
+  display:block;
+  position:fixed;
+  inset:0;
+  z-index:90;
+  pointer-events:none;
+  background:rgba(0,0,0,.74);
+  opacity:0;
+  transition:.28s;
+}
+
+.overlay.is-visible{
+  pointer-events:auto;
+  opacity:1;
+}
+
+.main{
+  margin-left:var(--side);
+}
+
+.topbar{
+  position:relative;
+  z-index:20;
+}
+
+@keyframes sideData{
+  to{background-position:0 0,0 200px}
+}
+
+@keyframes sideScan{
+  0%,100%{transform:translateY(-15%)}
+  50%{transform:translateY(220%)}
+}
+
+@keyframes logoPulse{
+  0%,100%{filter:drop-shadow(0 0 12px rgba(239,31,55,.18))}
+  50%{filter:drop-shadow(0 0 27px rgba(239,31,55,.38))}
+}
+
+@keyframes pulse{
+  0%,100%{opacity:.45}
+  50%{opacity:1}
+}
+
+@media(max-width:1180px){
+  :root{--side:225px}
+}
+
+@media(max-width:920px){
+  :root{--side:0px}
+
+  .sidebar{
+    width:min(300px,86vw);
+    transform:translateX(-105%);
+    transition:transform .32s var(--ease);
+  }
+
+  .sidebar.is-open{transform:none}
+
+  .main{
+    margin-left:0;
+    padding:0 16px 24px;
+  }
+
+  .topbar{
+    min-height:92px;
+    padding-left:56px;
+  }
+
+  .mobile-trigger{
+    display:block;
+    position:absolute;
+    left:0;
+    top:24px;
+  }
+}
+
+@media(max-width:680px){
+  .main{padding-inline:10px}
+  .topbar{min-height:84px}
+}
+</style>
+
+</head>
+<body id="top">
+<div class="noise" aria-hidden="true"></div>
+<canvas id="network" aria-hidden="true"></canvas>
+<div class="overlay" id="overlay"></div>
+<div class="app-shell">
+
+<aside aria-label="Navegação principal" class="sidebar" id="sidebar">
+  <a aria-label="Marvel's Terra Axial — Início" class="brand"
+     href="https://marvelsaxial.tumblr.com/home" target="_top">
+    <img alt="Marvel's Terra Axial" id="siteLogo"
+         src="https://i.imgur.com/5UEkjjS.png"/>
+    <span class="brand-fallback" id="brandFallback">Marvel's<br/>Terra Axial</span>
+    <span class="brand-code">AXIAL.OS // 24</span>
+  </a>
+
+  <p class="nav-title">Diretório de arquivos</p>
+
+  <nav>
+    <ul class="nav-list">
+      <li>
+        <a class="nav-link" href="https://marvelsaxial.tumblr.com/home" target="_top">
+          <span class="nav-index">01</span><span>Início</span><i class="nav-pulse"></i>
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" href="https://marvelsaxial.tumblr.com/ambientacao" target="_top">
+          <span class="nav-index">02</span><span>Ambientação</span><i class="nav-pulse"></i>
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" href="https://marvelsaxial.tumblr.com/cronologia" target="_top">
+          <span class="nav-index">03</span><span>Cronologia</span><i class="nav-pulse"></i>
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" href="https://marvelsaxial.tumblr.com/faccoes" target="_top">
+          <span class="nav-index">04</span><span>Facções</span><i class="nav-pulse"></i>
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" href="https://marvelsaxial.tumblr.com/pacotes" target="_top">
+          <span class="nav-index">05</span><span>Pacotes</span><i class="nav-pulse"></i>
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" href="https://marvelsaxial.tumblr.com/legados" target="_top">
+          <span class="nav-index">06</span><span>Legados</span><i class="nav-pulse"></i>
+        </a>
+      </li>
+      <li>
+        <a aria-current="page" class="nav-link is-active"
+           href="https://marvelsaxial.tumblr.com/extras" target="_top">
+          <span class="nav-index">07</span><span>Extras</span><i class="nav-pulse"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-meta">
+    <strong>SISTEMA // ONLINE</strong>
+    PRIVILÉGIOS: MAPEADOS<br/>
+    REGISTROS: SOB OBSERVAÇÃO<br/>
+    ARQUIVO: PRIVILÉGIOS.OS
+  </div>
+</aside>
+
+<main class="main">
+<div class="frame">
+  <header class="topbar">
+    <button aria-expanded="false" aria-label="Abrir menu" class="mobile-trigger" id="mobileTrigger" type="button"><span></span></button>
+    <div><p class="eyebrow">Privilégios operacionais // protocolo de autorização</p><h1 class="page-title">Privilégios.OS</h1></div>
+    <div class="status-bank"><span class="status-tag red">31 registros</span><span class="status-tag amber">5 categorias</span><span class="status-tag green">Sistema online</span></div>
+  </header>
+  <div class="page">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-code">AX-PRIV // REGISTROS COMPLEMENTARES // ACESSO MONITORADO</span>
+          <h2 id="heroTitle">Vantagem Nunca É <span>Gratuita.</span></h2>
+          <p>Privilégios representam treinamento, resistência, percepção, reputação, linhagem, mutações adicionais e vínculos com forças maiores que o personagem. Eles ampliam possibilidades sem apagar fraquezas, não substituem o pacote principal e permanecem condicionados a alcance, nível, aprovação e consequência. Este diretório funciona somente como expositor descritivo: não possui seleção, cálculo, confirmação ou interface transacional.</p>
+          <div class="hero-register"><span class="status-tag red">Ordem alfabética</span><span class="status-tag amber">Valores consolidados</span><span class="status-tag green">Limites preservados</span></div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit-ring"></div><div class="orbit-ring r2"></div><div class="orbit-ring r3"></div>
+          <div class="orbit-core"><strong>31</strong><span>PRIVILÉGIOS MAPEADOS</span></div>
+          <div class="orbit-node n1">DEF // 02</div><div class="orbit-node n2">LEG // 13</div><div class="orbit-node n3">SEN // 07</div>
+        </div>
+      </div>
+    </section>
+    <section class="directory" aria-labelledby="catalogTitle">
+      <header class="directory-head">
+        <div><span class="section-code">Terminal de privilégios // leitura integral</span><h2 id="catalogTitle">Catálogo Operacional</h2></div>
+        <p>As categorias e os privilégios estão organizados alfabeticamente. Use a busca ou os filtros para localizar um registro; as progressões podem ser consultadas pelas tags de nível, enquanto os Legados mantêm acesso direto ao diretório oficial.</p>
+      </header>
+      <div class="toolbar">
+        <label class="search-box"><input id="searchInput" type="search" placeholder="BUSCAR PRIVILÉGIO, CATEGORIA, REGRA OU VALOR..." autocomplete="off"/></label>
+        <div class="filter-bank"><button class="is-active" type="button" data-filter="all">Todos</button><button type="button" data-filter="defesas">Defesas Mentais e Místicas</button><button type="button" data-filter="legados">Legados</button><button type="button" data-filter="maestria-corporal">Maestria Corporal</button><button type="button" data-filter="privilegios-narrativos">Privilégios Narrativos</button><button type="button" data-filter="sentidos-apurados">Sentidos Apurados</button></div>
+      </div>
+      <div class="results-line"><span id="resultsText">31 registros visíveis</span><span>Listagem descritiva // sem compra</span></div>
+      <div id="categoryStack">
+<section class="category-block theme-cyan" id="categoria-defesas"
+         data-category-section="defesas">
+  <header class="category-header">
+    <div class="category-mark">01</div>
+    <div>
+      <span class="category-code">DEF // CÍAN</span>
+      <h2>Defesas Mentais e Místicas</h2>
+      <p>Protocolos de contenção psíquica e sobrenatural</p>
+    </div>
+    <span class="category-count">02 registros</span>
+  </header>
+  <div class="category-intro">
+    <p>Privilégios voltados à preservação da autonomia do personagem diante de invasões mentais, feitiços, maldições e interferências que tentem reescrever sua vontade ou seu corpo. Nenhuma resistência equivale a imunidade: o nível do agressor, a insistência, o preparo ritual e as condições da cena continuam determinando a eficácia da defesa.</p>
+    
+  </div>
+  <div class="category-list">
+<article class="privilege-card" data-card data-category="defesas"
+         data-search="Resistência Mágica Contenção de encantamentos, maldições e alterações sobrenaturais R$ 40,00 DEFESA MÁGICO PROGRESSIVO A Resistência Mágica representa um organismo, espírito ou estrutura mental capaz de oferecer atrito contra forças sobrenaturais que tentem aderir ao personagem. Ela não cancela feitiços automaticamente e não transforma o portador em antimagia ambulante. Em vez disso, reduz a velocidade com que selos, maldições, compulsões, transformações e drenagens se estabelecem, oferecendo tempo para reagir, interromper o conjurador ou buscar uma contramedida. Danos físicos produzidos por fogo, gelo, impacto ou matéria criada magicamente continuam sendo reais depois que a manifestação já alcançou o corpo. A defesa depende da diferença entre os níveis envolvidos, da preparação do ritual e do estado do personagem. Ferimentos, exaustão, vínculos voluntários, nomes verdadeiros, contratos assinados ou artefatos inseridos no corpo podem abrir caminhos que a resistência comum não consegue fechar. Conjuradores insistentes ainda podem desgastar a proteção, e entidades, relíquias ou domínios superiores permanecem capazes de ultrapassá-la. O privilégio concede margem de resposta, nunca invulnerabilidade. Níveis I e II Atrito Sobrenatural Inicial O personagem percebe pressão, frio, calor ou desconforto quando uma magia tenta aderir ao corpo ou à mente. Encantamentos simples, medo místico, selos frágeis e maldições breves podem ter sua duração reduzida em 1 turno ou exigir uma segunda tentativa para se estabilizar. Transformações superficiais encontram resistência muscular e espiritual, mas ainda avançam quando o conjurador mantém contato. O portador não identifica automaticamente a origem do feitiço, apenas sente que algo externo está tentando alterar seu estado. Depois de duas resistências sucessivas, surgem cansaço, febre ou dor nas articulações, reduzindo a capacidade de suportar uma terceira manifestação sem ajuda. Níveis III e IV Barreira Mística Estruturada A resistência passa a proteger corpo, memória e identidade durante até 2 turnos contra feitiços de potência equivalente. Sugestões místicas, selamentos intermediários, drenagens, possessões leves e alterações corporais podem ser retardados ou parcialmente rompidos por esforço consciente. O personagem consegue reconhecer quando uma manifestação permanece ancorada em objeto, símbolo, palavra ou contato, ajudando aliados a localizar a origem do efeito. Manter a barreira exige concentração e impede ações complexas simultâneas. Magias superiores, rituais preparados e ataques repetidos continuam desgastando a defesa, principalmente quando exploram uma fraqueza conhecida. Nível V Ancoragem Arcana de Apogeu O personagem sustenta a própria forma e identidade diante de maldições, selamentos, ilusões místicas e alterações sobrenaturais avançadas por até 3 turnos. Efeitos persistentes podem ter sua intensidade reduzida, concedendo oportunidade para quebrar o foco, abandonar a área ou receber auxílio especializado. Uma vez por confronto, o portador pode concentrar toda a resistência para romper uma manifestação de potência equivalente que já esteja instalada, ficando exausto e com a proteção reduzida depois disso. Autoridades místicas superiores, artefatos primordiais, contratos aceitos e ataques que produzam dano físico direto continuam capazes de atravessar ou contornar a ancoragem." id="privilegio-resistencia-magica">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-01.01</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Contenção de encantamentos, maldições e alterações sobrenaturais</span>
+      <h3>Resistência Mágica</h3>
+      <div class="card-tags"><span>DEFESA</span><span>MÁGICO</span><span>PROGRESSIVO</span></div>
+    </div>
+    <span class="price-tag">R$ 40,00</span>
+  </header>
+  <div class="card-copy"><p>A Resistência Mágica representa um organismo, espírito ou estrutura mental capaz de oferecer atrito contra forças sobrenaturais que tentem aderir ao personagem. Ela não cancela feitiços automaticamente e não transforma o portador em antimagia ambulante. Em vez disso, reduz a velocidade com que selos, maldições, compulsões, transformações e drenagens se estabelecem, oferecendo tempo para reagir, interromper o conjurador ou buscar uma contramedida. Danos físicos produzidos por fogo, gelo, impacto ou matéria criada magicamente continuam sendo reais depois que a manifestação já alcançou o corpo.</p><p>A defesa depende da diferença entre os níveis envolvidos, da preparação do ritual e do estado do personagem. Ferimentos, exaustão, vínculos voluntários, nomes verdadeiros, contratos assinados ou artefatos inseridos no corpo podem abrir caminhos que a resistência comum não consegue fechar. Conjuradores insistentes ainda podem desgastar a proteção, e entidades, relíquias ou domínios superiores permanecem capazes de ultrapassá-la. O privilégio concede margem de resposta, nunca invulnerabilidade.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="resistencia-magica-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="resistencia-magica-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="resistencia-magica-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="resistencia-magica-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Atrito Sobrenatural Inicial</span><p>O personagem percebe pressão, frio, calor ou desconforto quando uma magia tenta aderir ao corpo ou à mente. Encantamentos simples, medo místico, selos frágeis e maldições breves podem ter sua duração reduzida em 1 turno ou exigir uma segunda tentativa para se estabilizar. Transformações superficiais encontram resistência muscular e espiritual, mas ainda avançam quando o conjurador mantém contato. O portador não identifica automaticamente a origem do feitiço, apenas sente que algo externo está tentando alterar seu estado. Depois de duas resistências sucessivas, surgem cansaço, febre ou dor nas articulações, reduzindo a capacidade de suportar uma terceira manifestação sem ajuda.</p></div></section><section class="level-pane" data-pane="resistencia-magica-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Barreira Mística Estruturada</span><p>A resistência passa a proteger corpo, memória e identidade durante até 2 turnos contra feitiços de potência equivalente. Sugestões místicas, selamentos intermediários, drenagens, possessões leves e alterações corporais podem ser retardados ou parcialmente rompidos por esforço consciente. O personagem consegue reconhecer quando uma manifestação permanece ancorada em objeto, símbolo, palavra ou contato, ajudando aliados a localizar a origem do efeito. Manter a barreira exige concentração e impede ações complexas simultâneas. Magias superiores, rituais preparados e ataques repetidos continuam desgastando a defesa, principalmente quando exploram uma fraqueza conhecida.</p></div></section><section class="level-pane" data-pane="resistencia-magica-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Ancoragem Arcana de Apogeu</span><p>O personagem sustenta a própria forma e identidade diante de maldições, selamentos, ilusões místicas e alterações sobrenaturais avançadas por até 3 turnos. Efeitos persistentes podem ter sua intensidade reduzida, concedendo oportunidade para quebrar o foco, abandonar a área ou receber auxílio especializado. Uma vez por confronto, o portador pode concentrar toda a resistência para romper uma manifestação de potência equivalente que já esteja instalada, ficando exausto e com a proteção reduzida depois disso. Autoridades místicas superiores, artefatos primordiais, contratos aceitos e ataques que produzam dano físico direto continuam capazes de atravessar ou contornar a ancoragem.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="defesas"
+         data-search="Resistência Mental Proteção contra telepatia, ilusões e usurpação da vontade R$ 40,00 DEFESA PSIÔNICO AUTONOMIA A Resistência Mental representa disciplina psíquica, compartimentalização de memória e capacidade de reconhecer pensamentos que não nasceram dentro da própria consciência. O privilégio reduz a vulnerabilidade a leituras telepáticas, atordoamentos psiônicos, sugestões, ilusões mentais e tentativas de controle, mas não fecha a mente de maneira absoluta. Telepatas mais poderosos, invasores do mesmo nível que insistam por vários turnos ou ataques realizados quando o alvo está inconsciente ainda podem atravessar as defesas e alcançar lembranças, emoções ou comandos motores. A proteção funciona melhor quando o personagem sabe que está sendo atacado e consegue manter uma referência de identidade, como uma memória, voz, dor ou objetivo concreto. Pânico, drogas, exaustão, trauma recente e conexões mentais voluntárias reduzem essa estabilidade. Resistir também produz efeitos colaterais: dores de cabeça, perda de foco, lapsos de memória e irritabilidade podem aparecer depois de confrontos longos. A mente permanece protegida, mas não ilesa. Níveis I e II Compartimentos Cognitivos A mente começa a dificultar leituras superficiais e rajadas leves, confundindo o invasor com memórias fragmentadas, pensamentos repetidos e ruído emocional. Náusea, tontura, dor de cabeça e atordoamento psiônico têm duração reduzida quando o ataque possui potência equivalente. Uma sugestão simples pode ser percebida como influência externa, permitindo tentativa de recusa antes que se torne comportamento. A defesa não bloqueia ilusões completas nem impede que emoções sejam lidas. Depois de duas resistências consecutivas, o personagem sofre perda de concentração e precisa de 1 turno para reorganizar os pensamentos. Níveis III e IV Fortaleza Psíquica O personagem sustenta a autonomia contra controle, sugestão, medo induzido e invasões equivalentes por até 2 turnos. A tentativa de entrada encontra camadas de pensamentos falsos, memórias isoladas e respostas defensivas que causam desconforto no telepata. Ilusões mentais podem apresentar falhas de continuidade, permitindo ao portador questionar o cenário e buscar um elemento real. Manter a fortaleza exige esforço e reduz a capacidade de executar tarefas delicadas. Ataques coordenados, telepatas superiores ou conexões estabelecidas anteriormente ainda podem ultrapassar a proteção. Nível V Soberania da Consciência A mente alcança um estado de disciplina excepcional, reduzindo drasticamente o impacto de ilusões, rajadas psiônicas, controle motor e alterações de memória de potência equivalente. O personagem distingue contradições entre percepção e lembrança, podendo desmontar ilusões depois de observá-las por 1 turno. Uma vez por confronto, expulsa uma presença mental já instalada ou interrompe um comando por esforço extremo, sofrendo exaustão cognitiva durante 3 turnos. A habilidade não impede ataques psíquicos superiores, dano neural direto, sonhos induzidos ou invasões realizadas quando a consciência estiver completamente apagada." id="privilegio-resistencia-mental">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-01.02</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Proteção contra telepatia, ilusões e usurpação da vontade</span>
+      <h3>Resistência Mental</h3>
+      <div class="card-tags"><span>DEFESA</span><span>PSIÔNICO</span><span>AUTONOMIA</span></div>
+    </div>
+    <span class="price-tag">R$ 40,00</span>
+  </header>
+  <div class="card-copy"><p>A Resistência Mental representa disciplina psíquica, compartimentalização de memória e capacidade de reconhecer pensamentos que não nasceram dentro da própria consciência. O privilégio reduz a vulnerabilidade a leituras telepáticas, atordoamentos psiônicos, sugestões, ilusões mentais e tentativas de controle, mas não fecha a mente de maneira absoluta. Telepatas mais poderosos, invasores do mesmo nível que insistam por vários turnos ou ataques realizados quando o alvo está inconsciente ainda podem atravessar as defesas e alcançar lembranças, emoções ou comandos motores.</p><p>A proteção funciona melhor quando o personagem sabe que está sendo atacado e consegue manter uma referência de identidade, como uma memória, voz, dor ou objetivo concreto. Pânico, drogas, exaustão, trauma recente e conexões mentais voluntárias reduzem essa estabilidade. Resistir também produz efeitos colaterais: dores de cabeça, perda de foco, lapsos de memória e irritabilidade podem aparecer depois de confrontos longos. A mente permanece protegida, mas não ilesa.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="resistencia-mental-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="resistencia-mental-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="resistencia-mental-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="resistencia-mental-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Compartimentos Cognitivos</span><p>A mente começa a dificultar leituras superficiais e rajadas leves, confundindo o invasor com memórias fragmentadas, pensamentos repetidos e ruído emocional. Náusea, tontura, dor de cabeça e atordoamento psiônico têm duração reduzida quando o ataque possui potência equivalente. Uma sugestão simples pode ser percebida como influência externa, permitindo tentativa de recusa antes que se torne comportamento. A defesa não bloqueia ilusões completas nem impede que emoções sejam lidas. Depois de duas resistências consecutivas, o personagem sofre perda de concentração e precisa de 1 turno para reorganizar os pensamentos.</p></div></section><section class="level-pane" data-pane="resistencia-mental-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Fortaleza Psíquica</span><p>O personagem sustenta a autonomia contra controle, sugestão, medo induzido e invasões equivalentes por até 2 turnos. A tentativa de entrada encontra camadas de pensamentos falsos, memórias isoladas e respostas defensivas que causam desconforto no telepata. Ilusões mentais podem apresentar falhas de continuidade, permitindo ao portador questionar o cenário e buscar um elemento real. Manter a fortaleza exige esforço e reduz a capacidade de executar tarefas delicadas. Ataques coordenados, telepatas superiores ou conexões estabelecidas anteriormente ainda podem ultrapassar a proteção.</p></div></section><section class="level-pane" data-pane="resistencia-mental-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Soberania da Consciência</span><p>A mente alcança um estado de disciplina excepcional, reduzindo drasticamente o impacto de ilusões, rajadas psiônicas, controle motor e alterações de memória de potência equivalente. O personagem distingue contradições entre percepção e lembrança, podendo desmontar ilusões depois de observá-las por 1 turno. Uma vez por confronto, expulsa uma presença mental já instalada ou interrompe um comando por esforço extremo, sofrendo exaustão cognitiva durante 3 turnos. A habilidade não impede ataques psíquicos superiores, dano neural direto, sonhos induzidos ou invasões realizadas quando a consciência estiver completamente apagada.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+</div>
+</section>
+
+<section class="category-block theme-red" id="categoria-legados"
+         data-category-section="legados">
+  <header class="category-header">
+    <div class="category-mark">02</div>
+    <div>
+      <span class="category-code">LEG // VERMELHO</span>
+      <h2>Legados</h2>
+      <p>Heranças de guerra, linhagem e transformação</p>
+    </div>
+    <span class="category-count">13 registros</span>
+  </header>
+  <div class="category-intro">
+    <p>Os Legados representam vínculos estruturais com tradições, espécies, ordens, parasitas, tecnologias ou forças que já deixaram cicatrizes na Terra Axial. Cada registro abaixo funciona como expositor resumido e conduz ao diretório oficial, onde origem, nivelação, capacidades e fraquezas permanecem descritas de forma integral.</p>
+    <a class="category-link" href="https://marvelsaxial.tumblr.com/legados" target="_top">Consultar página de Legados ↗</a>
+  </div>
+  <div class="category-list">
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Anômalos Quânticos Registro de Legado // consulta integral no diretório oficial R$ 15,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA Este Legado vincula o personagem a uma instabilidade quântica capaz de alterar matéria, probabilidade, densidade ou continuidade energética em escala controlada. A manifestação não concede domínio irrestrito sobre a realidade: cada alteração depende de alcance, concentração e condições descritas na nivelação oficial. O corpo costuma apresentar interferências visuais, lapsos de posição, temperatura irregular ou ecos de movimentos que ainda não aconteceram. Quanto maior a intervenção, maior o risco de desorientação, perda de coesão e efeitos colaterais sobre equipamentos e aliados próximos." id="privilegio-anomalos-quanticos">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.01</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Anômalos Quânticos</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 15,00</span>
+  </header>
+  <div class="card-copy"><p>Este Legado vincula o personagem a uma instabilidade quântica capaz de alterar matéria, probabilidade, densidade ou continuidade energética em escala controlada. A manifestação não concede domínio irrestrito sobre a realidade: cada alteração depende de alcance, concentração e condições descritas na nivelação oficial. O corpo costuma apresentar interferências visuais, lapsos de posição, temperatura irregular ou ecos de movimentos que ainda não aconteceram. Quanto maior a intervenção, maior o risco de desorientação, perda de coesão e efeitos colaterais sobre equipamentos e aliados próximos.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Armas Mortais Registro de Legado // consulta integral no diretório oficial R$ 25,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA O vínculo transforma o personagem em portador de técnicas, implantes ou instrumentos concebidos para matar com eficiência, mas não garante vitória automática contra qualquer alvo. A arma pode exigir alimentação, manutenção, sangue, energia ou compatibilidade neurológica, tornando-se extensão do corpo e fonte permanente de risco. O treinamento amplia precisão, leitura de vulnerabilidades e capacidade de adaptação, enquanto desarmes, contenções, danos estruturais e interferências específicas continuam capazes de neutralizar o recurso. Toda letalidade permanece submetida às regras da cena." id="privilegio-armas-mortais">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.02</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Armas Mortais</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 25,00</span>
+  </header>
+  <div class="card-copy"><p>O vínculo transforma o personagem em portador de técnicas, implantes ou instrumentos concebidos para matar com eficiência, mas não garante vitória automática contra qualquer alvo. A arma pode exigir alimentação, manutenção, sangue, energia ou compatibilidade neurológica, tornando-se extensão do corpo e fonte permanente de risco. O treinamento amplia precisão, leitura de vulnerabilidades e capacidade de adaptação, enquanto desarmes, contenções, danos estruturais e interferências específicas continuam capazes de neutralizar o recurso. Toda letalidade permanece submetida às regras da cena.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Carniceiros Divinos Registro de Legado // consulta integral no diretório oficial R$ 35,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA Este Legado carrega resíduos de forças utilizadas para ferir entidades divinas, romper bênçãos e sobreviver ao contato com poderes que excedem a escala humana. O portador não se torna superior aos deuses nem recebe execução automática contra seres místicos. Suas capacidades dependem de armas, marcas ou transformações que acumulam desgaste no corpo e atraem atenção de autoridades sobrenaturais. Quanto mais força é utilizada, maior o risco de corrupção, febre, perda de controle ou reação de entidades ligadas à origem do poder. Resistência e estratégia continuam indispensáveis." id="privilegio-carniceiros-divinos">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.03</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Carniceiros Divinos</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 35,00</span>
+  </header>
+  <div class="card-copy"><p>Este Legado carrega resíduos de forças utilizadas para ferir entidades divinas, romper bênçãos e sobreviver ao contato com poderes que excedem a escala humana. O portador não se torna superior aos deuses nem recebe execução automática contra seres místicos. Suas capacidades dependem de armas, marcas ou transformações que acumulam desgaste no corpo e atraem atenção de autoridades sobrenaturais. Quanto mais força é utilizada, maior o risco de corrupção, febre, perda de controle ou reação de entidades ligadas à origem do poder. Resistência e estratégia continuam indispensáveis.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Demônios Gamma Registro de Legado // consulta integral no diretório oficial R$ 50,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA A radiação Gamma foi contaminada pelo Lugar de Baixo, convertendo força física e regeneração em porta para uma presença demoníaca. O personagem alterna entre corpo humano e manifestação monstruosa, acumulando massa, calor, raiva e alterações que tornam o ambiente instável. A transformação amplia sobrevivência e impacto, mas cobra lucidez, controle emocional e recuperação posterior. Exorcismo, energia espiritual, supressão Gamma e manipulação da mente podem interromper ou distorcer a mudança. O demônio não é servo obediente e pode interpretar dor ou ameaça de forma própria." id="privilegio-demonios-gamma">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.04</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Demônios Gamma</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 50,00</span>
+  </header>
+  <div class="card-copy"><p>A radiação Gamma foi contaminada pelo Lugar de Baixo, convertendo força física e regeneração em porta para uma presença demoníaca. O personagem alterna entre corpo humano e manifestação monstruosa, acumulando massa, calor, raiva e alterações que tornam o ambiente instável. A transformação amplia sobrevivência e impacto, mas cobra lucidez, controle emocional e recuperação posterior. Exorcismo, energia espiritual, supressão Gamma e manipulação da mente podem interromper ou distorcer a mudança. O demônio não é servo obediente e pode interpretar dor ou ameaça de forma própria.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Fantasmas de Wakanda Registro de Legado // consulta integral no diretório oficial R$ 25,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA Sobreviventes, agentes e herdeiros da Necrópole utilizam fragmentos de vibranium, memórias da Djalia e tecnologia reconstruída entre ruínas. O Legado combina furtividade, leitura ambiental, proteção modular e instrumentos que parecem incompletos porque foram recuperados de um país destruído. Cada recurso exige manutenção, conhecimento e acesso a materiais limitados. Interferência sônica, campos eletromagnéticos, roubo de peças e corrupção espiritual continuam ameaças reais. O personagem carrega prestígio e luto, sendo reconhecido tanto como guardião quanto como testemunha de Wakanda." id="privilegio-fantasmas-de-wakanda">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.05</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Fantasmas de Wakanda</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 25,00</span>
+  </header>
+  <div class="card-copy"><p>Sobreviventes, agentes e herdeiros da Necrópole utilizam fragmentos de vibranium, memórias da Djalia e tecnologia reconstruída entre ruínas. O Legado combina furtividade, leitura ambiental, proteção modular e instrumentos que parecem incompletos porque foram recuperados de um país destruído. Cada recurso exige manutenção, conhecimento e acesso a materiais limitados. Interferência sônica, campos eletromagnéticos, roubo de peças e corrupção espiritual continuam ameaças reais. O personagem carrega prestígio e luto, sendo reconhecido tanto como guardião quanto como testemunha de Wakanda.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Filhos do Sol Registro de Legado // consulta integral no diretório oficial R$ 50,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA Os Filhos do Sol formam uma tradição militar ligada às forças de Latvéria-Prime e ao uso disciplinado de energia solar, armaduras e símbolos de autoridade. O portador recebe treinamento para operar em formação, sustentar posições e concentrar poder em ações decisivas. A capacidade depende de reserva, exposição, equipamentos ou protocolos específicos, podendo enfraquecer em ambientes isolados, subterrâneos ou sob bloqueio energético. O brasão não concede imunidade política: ele também transforma o personagem em alvo de rivais, desertores e autoridades que reconhecem sua procedência." id="privilegio-filhos-do-sol">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.06</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Filhos do Sol</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 50,00</span>
+  </header>
+  <div class="card-copy"><p>Os Filhos do Sol formam uma tradição militar ligada às forças de Latvéria-Prime e ao uso disciplinado de energia solar, armaduras e símbolos de autoridade. O portador recebe treinamento para operar em formação, sustentar posições e concentrar poder em ações decisivas. A capacidade depende de reserva, exposição, equipamentos ou protocolos específicos, podendo enfraquecer em ambientes isolados, subterrâneos ou sob bloqueio energético. O brasão não concede imunidade política: ele também transforma o personagem em alvo de rivais, desertores e autoridades que reconhecem sua procedência.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Freiras Negras Registro de Legado // consulta integral no diretório oficial R$ 25,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA O Legado insere o personagem entre as combatentes litúrgicas da Igreja Vermelha, reconhecidas por hábitos de guerra, relíquias e técnicas voltadas à caça de ameaças espirituais. A formação combina disciplina, armas consagradas, resistência a corrupção e leitura de rituais, mas exige votos, obediência e responsabilidade diante da ordem. Contramágica, profanação, quebra de símbolos e conflito de fé podem reduzir as manifestações. O privilégio não oferece autoridade absoluta dentro da Igreja e pode transformar a personagem em alvo de dissidentes, demônios e antigos inquisidores." id="privilegio-freiras-negras">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.07</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Freiras Negras</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 25,00</span>
+  </header>
+  <div class="card-copy"><p>O Legado insere o personagem entre as combatentes litúrgicas da Igreja Vermelha, reconhecidas por hábitos de guerra, relíquias e técnicas voltadas à caça de ameaças espirituais. A formação combina disciplina, armas consagradas, resistência a corrupção e leitura de rituais, mas exige votos, obediência e responsabilidade diante da ordem. Contramágica, profanação, quebra de símbolos e conflito de fé podem reduzir as manifestações. O privilégio não oferece autoridade absoluta dentro da Igreja e pode transformar a personagem em alvo de dissidentes, demônios e antigos inquisidores.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Guerreiras da Eternidade Registro de Legado // consulta integral no diretório oficial R$ 50,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA As Guerreiras da Eternidade preservam uma tradição de combate baseada em juramentos, disciplina climática e domínio da Lança da Eternidade. A portadora aprende a canalizar energia através de postura, ritmo e vínculo com a arma, utilizando o clima e o terreno como partes da estratégia. A lança pode ser perdida, selada ou danificada, reduzindo grande parte das técnicas até que seja recuperada. Juramentos quebrados e instabilidade emocional também enfraquecem o vínculo. O Legado concede responsabilidade coletiva, não uma autorização para comandar todas as guerreiras." id="privilegio-guerreiras-da-eternidade">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.08</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Guerreiras da Eternidade</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 50,00</span>
+  </header>
+  <div class="card-copy"><p>As Guerreiras da Eternidade preservam uma tradição de combate baseada em juramentos, disciplina climática e domínio da Lança da Eternidade. A portadora aprende a canalizar energia através de postura, ritmo e vínculo com a arma, utilizando o clima e o terreno como partes da estratégia. A lança pode ser perdida, selada ou danificada, reduzindo grande parte das técnicas até que seja recuperada. Juramentos quebrados e instabilidade emocional também enfraquecem o vínculo. O Legado concede responsabilidade coletiva, não uma autorização para comandar todas as guerreiras.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Inquisidores Vermelhos Registro de Legado // consulta integral no diretório oficial R$ 35,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA O Legado concede formação em antimagia, contenção ritual e uso de relíquias concebidas para enfraquecer manifestações sobrenaturais. O personagem reconhece selos, padrões de conjuração e pontos de sustentação, mas precisa de tempo, ferramentas e alcance para agir. A antimagia não elimina fisiologias místicas nem apaga entidades; ela interfere em fluxos ativos de potência compatível. Relíquias podem sobrecarregar, quebrar ou contaminar o usuário. O título de Inquisidor também carrega peso político, despertando medo, hostilidade e suspeita em comunidades que sofreram com a Igreja." id="privilegio-inquisidores-vermelhos">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.09</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Inquisidores Vermelhos</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 35,00</span>
+  </header>
+  <div class="card-copy"><p>O Legado concede formação em antimagia, contenção ritual e uso de relíquias concebidas para enfraquecer manifestações sobrenaturais. O personagem reconhece selos, padrões de conjuração e pontos de sustentação, mas precisa de tempo, ferramentas e alcance para agir. A antimagia não elimina fisiologias místicas nem apaga entidades; ela interfere em fluxos ativos de potência compatível. Relíquias podem sobrecarregar, quebrar ou contaminar o usuário. O título de Inquisidor também carrega peso político, despertando medo, hostilidade e suspeita em comunidades que sofreram com a Igreja.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Nasgard Registro de Legado // consulta integral no diretório oficial R$ 45,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA Nasgard reúne caçadores e sobreviventes de tradições nórdicas quebradas depois da queda de Asgard. O personagem utiliza força residual, runas, armas e técnicas de perseguição, sem possuir divindade automática ou acesso ilimitado à Força-Odin. Cada manifestação depende de linhagem, ritual, relíquia ou reserva escassa, tornando desperdício e sobrecarga problemas constantes. Relâmpagos, juramentos e criaturas antigas podem reagir ao portador de maneiras imprevisíveis. O Legado carrega clandestinidade, rivalidades e o peso de uma cultura que já não possui um reino intacto." id="privilegio-nasgard">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.10</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Nasgard</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 45,00</span>
+  </header>
+  <div class="card-copy"><p>Nasgard reúne caçadores e sobreviventes de tradições nórdicas quebradas depois da queda de Asgard. O personagem utiliza força residual, runas, armas e técnicas de perseguição, sem possuir divindade automática ou acesso ilimitado à Força-Odin. Cada manifestação depende de linhagem, ritual, relíquia ou reserva escassa, tornando desperdício e sobrecarga problemas constantes. Relâmpagos, juramentos e criaturas antigas podem reagir ao portador de maneiras imprevisíveis. O Legado carrega clandestinidade, rivalidades e o peso de uma cultura que já não possui um reino intacto.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Rede Totêmica Registro de Legado // consulta integral no diretório oficial R$ 40,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA A Rede Totêmica liga o personagem a um predador aracnídeo que pode existir como símbolo, parasita vivo ou consciência distribuída. O vínculo amplia aderência, percepção, mobilidade e manifestações bioelétricas, mas também introduz fome, instinto territorial e alterações corporais progressivas. A aranha no corpo não é mero emblema: ela pode reagir a medo, ferimentos e presença de outras entidades totêmicas. Fogo, pesticidas, ataques sônicos, separação ritual e ruptura do vínculo continuam contramedidas. Quanto maior o poder, mais difícil permanece distinguir decisão humana de impulso predatório." id="privilegio-rede-totemica">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.11</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Rede Totêmica</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 40,00</span>
+  </header>
+  <div class="card-copy"><p>A Rede Totêmica liga o personagem a um predador aracnídeo que pode existir como símbolo, parasita vivo ou consciência distribuída. O vínculo amplia aderência, percepção, mobilidade e manifestações bioelétricas, mas também introduz fome, instinto territorial e alterações corporais progressivas. A aranha no corpo não é mero emblema: ela pode reagir a medo, ferimentos e presença de outras entidades totêmicas. Fogo, pesticidas, ataques sônicos, separação ritual e ruptura do vínculo continuam contramedidas. Quanto maior o poder, mais difícil permanece distinguir decisão humana de impulso predatório.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Talokanil Registro de Legado // consulta integral no diretório oficial R$ 15,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA Este Legado adapta o corpo a uma linhagem aquática associada a Talokan, utilizando brânquias, pressão, bioarquitetura e recursos orgânicos inspirados em culturas antigas. O personagem ganha mobilidade e sobrevivência em ambientes submersos, mas ainda depende de condições fisiológicas, hidratação e equipamentos específicos fora d’água. Calor, desidratação, toxinas e mudanças bruscas de pressão podem reduzir seu desempenho. A identidade Talokanil também implica vínculos políticos, deveres coletivos e conflitos com superfícies que tratam o oceano como território explorável." id="privilegio-talokanil">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.12</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Talokanil</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 15,00</span>
+  </header>
+  <div class="card-copy"><p>Este Legado adapta o corpo a uma linhagem aquática associada a Talokan, utilizando brânquias, pressão, bioarquitetura e recursos orgânicos inspirados em culturas antigas. O personagem ganha mobilidade e sobrevivência em ambientes submersos, mas ainda depende de condições fisiológicas, hidratação e equipamentos específicos fora d’água. Calor, desidratação, toxinas e mudanças bruscas de pressão podem reduzir seu desempenho. A identidade Talokanil também implica vínculos políticos, deveres coletivos e conflitos com superfícies que tratam o oceano como território explorável.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="legados"
+         data-search="Warlocks de Ferro Registro de Legado // consulta integral no diretório oficial R$ 35,00 LEGADO ARQUIVO OFICIAL PROGRESSÃO PRÓPRIA Um parasita tecnorgânico transforma tecido, metal e informação em uma armadura viva capaz de produzir ferramentas, proteção e armamentos. O vínculo não funciona como máquina obediente: ele possui fome de matéria, padrões próprios e risco de assumir decisões quando o hospedeiro está ferido. Pulsos eletromagnéticos, vírus, calor, corrosão e separação física podem danificar a simbiose. Quanto mais estruturas são criadas, maior o consumo de massa e energia. O personagem precisa negociar continuamente entre conservar sua identidade e permitir que a tecnologia reescreva seu corpo." id="privilegio-warlocks-de-ferro">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-02.13</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Registro de Legado // consulta integral no diretório oficial</span>
+      <h3>Warlocks de Ferro</h3>
+      <div class="card-tags"><span>LEGADO</span><span>ARQUIVO OFICIAL</span><span>PROGRESSÃO PRÓPRIA</span></div>
+    </div>
+    <span class="price-tag">R$ 35,00</span>
+  </header>
+  <div class="card-copy"><p>Um parasita tecnorgânico transforma tecido, metal e informação em uma armadura viva capaz de produzir ferramentas, proteção e armamentos. O vínculo não funciona como máquina obediente: ele possui fome de matéria, padrões próprios e risco de assumir decisões quando o hospedeiro está ferido. Pulsos eletromagnéticos, vírus, calor, corrosão e separação física podem danificar a simbiose. Quanto mais estruturas são criadas, maior o consumo de massa e energia. O personagem precisa negociar continuamente entre conservar sua identidade e permitir que a tecnologia reescreva seu corpo.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    <a class="legacy-button" href="https://marvelsaxial.tumblr.com/legados" target="_top">Abrir diretório de Legados <b>↗</b></a>
+  </footer>
+</article>
+</div>
+</section>
+
+<section class="category-block theme-green" id="categoria-maestria-corporal"
+         data-category-section="maestria-corporal">
+  <header class="category-header">
+    <div class="category-mark">03</div>
+    <div>
+      <span class="category-code">COR // VERDE</span>
+      <h2>Maestria Corporal</h2>
+      <p>Disciplina física, mobilidade e controle cinético</p>
+    </div>
+    <span class="category-count">05 registros</span>
+  </header>
+  <div class="category-intro">
+    <p>Esta categoria reúne treinamento físico especializado, sem conceder força, velocidade ou resistência sobrenatural por conta própria. O personagem aprende a utilizar melhor o corpo que já possui, explorando equilíbrio, flexibilidade, impulso, aterrissagem, escalada e leitura espacial dentro dos limites do pacote principal e das condições do cenário.</p>
+    
+  </div>
+  <div class="category-list">
+<article class="privilege-card" data-card data-category="maestria-corporal"
+         data-search="Acrobacia Saltos, giros, aterrissagens e controle do corpo em movimento R$ 10,00 CORPO MOBILIDADE TREINAMENTO Acrobacia representa treinamento técnico para redistribuir peso, impulso e impacto em movimentos complexos. O personagem aprende a saltar, rolar, girar, atravessar obstáculos e aterrissar com menor risco, utilizando paredes, corrimãos, móveis e estruturas como pontos de apoio. A perícia não aumenta a força das pernas nem cria velocidade sobrenatural; ela melhora o aproveitamento do corpo já disponível. Gravidade alterada, superfícies escorregadias, ferimentos articulares e ausência de espaço continuam capazes de interromper qualquer sequência. Níveis I e II Fundamentos Acrobáticos O personagem realiza rolamentos, saltos curtos, giros e aterrissagens controladas dentro de até 3 quadrados. Pode reduzir o impacto de uma queda moderada quando existe espaço para distribuir o corpo e consegue atravessar obstáculos baixos sem perder completamente o movimento. Uma sequência exige percepção do terreno; objetos soltos, superfícies molhadas e ataques inesperados ainda causam falhas. Depois de três manobras intensas seguidas, tornozelos, joelhos e respiração sofrem fadiga, reduzindo a precisão da próxima ação. Níveis III e IV Encadeamento Cinético A mobilidade alcança até 6 quadrados em uma sequência que pode combinar salto, giro, passagem por estrutura estreita e aterrissagem. O personagem utiliza o impulso de uma queda ou corrida para reposicionar-se e consegue executar manobras defensivas contra ataques percebidos. Isso não garante esquiva automática e não permite atravessar espaços ocupados sem risco. Duas sequências máximas consecutivas provocam vertigem e exigem redução de ritmo durante 1 turno. Nível V Domínio Acrobático O personagem controla sequências complexas em até 10 quadrados, alternando altura, direção e pontos de apoio sem perder completamente a orientação. Pode transformar uma queda, arremesso ou colisão em reposicionamento quando houver superfície adequada. Uma vez por confronto, executa uma rota acrobática ampliada para alcançar uma posição visível e acessível; depois disso, sofre fadiga nas articulações e perde parte da precisão por 2 turnos. Campos de contenção, gravidade extrema e ataques amplos continuam eficazes." id="privilegio-acrobacia">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-03.01</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Saltos, giros, aterrissagens e controle do corpo em movimento</span>
+      <h3>Acrobacia</h3>
+      <div class="card-tags"><span>CORPO</span><span>MOBILIDADE</span><span>TREINAMENTO</span></div>
+    </div>
+    <span class="price-tag">R$ 10,00</span>
+  </header>
+  <div class="card-copy"><p>Acrobacia representa treinamento técnico para redistribuir peso, impulso e impacto em movimentos complexos. O personagem aprende a saltar, rolar, girar, atravessar obstáculos e aterrissar com menor risco, utilizando paredes, corrimãos, móveis e estruturas como pontos de apoio. A perícia não aumenta a força das pernas nem cria velocidade sobrenatural; ela melhora o aproveitamento do corpo já disponível. Gravidade alterada, superfícies escorregadias, ferimentos articulares e ausência de espaço continuam capazes de interromper qualquer sequência.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="acrobacia-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="acrobacia-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="acrobacia-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="acrobacia-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Fundamentos Acrobáticos</span><p>O personagem realiza rolamentos, saltos curtos, giros e aterrissagens controladas dentro de até 3 quadrados. Pode reduzir o impacto de uma queda moderada quando existe espaço para distribuir o corpo e consegue atravessar obstáculos baixos sem perder completamente o movimento. Uma sequência exige percepção do terreno; objetos soltos, superfícies molhadas e ataques inesperados ainda causam falhas. Depois de três manobras intensas seguidas, tornozelos, joelhos e respiração sofrem fadiga, reduzindo a precisão da próxima ação.</p></div></section><section class="level-pane" data-pane="acrobacia-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Encadeamento Cinético</span><p>A mobilidade alcança até 6 quadrados em uma sequência que pode combinar salto, giro, passagem por estrutura estreita e aterrissagem. O personagem utiliza o impulso de uma queda ou corrida para reposicionar-se e consegue executar manobras defensivas contra ataques percebidos. Isso não garante esquiva automática e não permite atravessar espaços ocupados sem risco. Duas sequências máximas consecutivas provocam vertigem e exigem redução de ritmo durante 1 turno.</p></div></section><section class="level-pane" data-pane="acrobacia-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Domínio Acrobático</span><p>O personagem controla sequências complexas em até 10 quadrados, alternando altura, direção e pontos de apoio sem perder completamente a orientação. Pode transformar uma queda, arremesso ou colisão em reposicionamento quando houver superfície adequada. Uma vez por confronto, executa uma rota acrobática ampliada para alcançar uma posição visível e acessível; depois disso, sofre fadiga nas articulações e perde parte da precisão por 2 turnos. Campos de contenção, gravidade extrema e ataques amplos continuam eficazes.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="maestria-corporal"
+         data-search="Maestria Corporal — Pacote Completo Acrobacia, Parkour, Super-Agilidade e Super-Flexibilidade R$ 35,00 PACOTE COMPLETO 4 DISCIPLINAS SEM ATRIBUTO EXTRA O pacote reúne quatro disciplinas corporais complementares e representa anos de treino, condicionamento e adaptação motora. O personagem passa a combinar acrobacia, mobilidade urbana, mudanças rápidas de direção e amplitude articular dentro das capacidades naturais ou sobrenaturais já existentes em seu pacote principal. A aquisição não multiplica atributos, não concede reflexos automáticos e não transforma um corpo humano em organismo super-humano. Ela reduz desperdício de movimento e amplia as opções de posicionamento, fuga, perseguição e resgate. Cada disciplina mantém limitações próprias. Ferimentos, armaduras pesadas, terreno inadequado, falta de apoio e efeitos que alterem equilíbrio continuam reduzindo o desempenho. O pacote completo evita a compra separada dos quatro registros, mas não permite executar todas as técnicas simultaneamente sem fadiga. Quanto mais longa a sequência, maior a necessidade de espaço, leitura ambiental e recuperação." id="privilegio-maestria-corporal-pacote-completo">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-03.02</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Acrobacia, Parkour, Super-Agilidade e Super-Flexibilidade</span>
+      <h3>Maestria Corporal — Pacote Completo</h3>
+      <div class="card-tags"><span>PACOTE COMPLETO</span><span>4 DISCIPLINAS</span><span>SEM ATRIBUTO EXTRA</span></div>
+    </div>
+    <span class="price-tag">R$ 35,00</span>
+  </header>
+  <div class="card-copy"><p>O pacote reúne quatro disciplinas corporais complementares e representa anos de treino, condicionamento e adaptação motora. O personagem passa a combinar acrobacia, mobilidade urbana, mudanças rápidas de direção e amplitude articular dentro das capacidades naturais ou sobrenaturais já existentes em seu pacote principal. A aquisição não multiplica atributos, não concede reflexos automáticos e não transforma um corpo humano em organismo super-humano. Ela reduz desperdício de movimento e amplia as opções de posicionamento, fuga, perseguição e resgate.</p><p>Cada disciplina mantém limitações próprias. Ferimentos, armaduras pesadas, terreno inadequado, falta de apoio e efeitos que alterem equilíbrio continuam reduzindo o desempenho. O pacote completo evita a compra separada dos quatro registros, mas não permite executar todas as técnicas simultaneamente sem fadiga. Quanto mais longa a sequência, maior a necessidade de espaço, leitura ambiental e recuperação.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="maestria-corporal"
+         data-search="Perícia em Parkour Deslocamento eficiente por estruturas urbanas e industriais R$ 10,00 DESLOCAMENTO URBANO ROTA A Perícia em Parkour ensina o personagem a transformar o cenário em rota de movimento. Muros, grades, veículos, vigas, escadas e ruínas deixam de ser obstáculos isolados e passam a formar uma sequência calculada de apoios. A habilidade privilegia eficiência, continuidade e segurança, não espetáculo. Ela não concede aderência sobrenatural, voo ou força para atravessar estruturas incompatíveis. Ambientes abertos, superfícies frágeis, ausência de pontos de apoio e perseguição por oponentes mais rápidos continuam limitando a mobilidade. Níveis I e II Leitura de Rota O personagem identifica trajetos acessíveis e atravessa obstáculos urbanos simples em até 4 quadrados, utilizando saltos de precisão, escalada curta e passagem por aberturas. Pode manter corrida sobre terreno irregular sem perder toda a velocidade. A técnica exige contato físico com superfícies adequadas. Chuva, óleo, vidro quebrado e estruturas instáveis aumentam o risco. Depois de três travessias rápidas, a respiração e os braços precisam de 1 turno de recuperação. Níveis III e IV Fluxo Urbano A rota alcança até 7 quadrados e pode incluir duas mudanças de altura ou direção. O personagem sobe fachadas acessíveis, atravessa vãos, desliza sob obstáculos e utiliza o próprio impulso para alcançar plataformas. Uma perseguição em ambiente favorável torna-se mais eficiente, mas não supera automaticamente quem possui velocidade superior. Carregar outra pessoa reduz pela metade o alcance e aumenta o risco de queda. Nível V Cartografia Corporal O personagem lê rapidamente um conjunto de estruturas e constrói uma rota de até 11 quadrados entre pontos visíveis. Uma vez por confronto, atravessa um setor urbano sem interromper o movimento, desde que existam apoios contínuos e compatíveis. Depois da sequência, sofre fadiga nos braços, pernas e sistema vestibular por 2 turnos. Barreiras lisas, campos de força, áreas vazias e destruição do cenário ainda encerram a rota." id="privilegio-pericia-em-parkour">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-03.03</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Deslocamento eficiente por estruturas urbanas e industriais</span>
+      <h3>Perícia em Parkour</h3>
+      <div class="card-tags"><span>DESLOCAMENTO</span><span>URBANO</span><span>ROTA</span></div>
+    </div>
+    <span class="price-tag">R$ 10,00</span>
+  </header>
+  <div class="card-copy"><p>A Perícia em Parkour ensina o personagem a transformar o cenário em rota de movimento. Muros, grades, veículos, vigas, escadas e ruínas deixam de ser obstáculos isolados e passam a formar uma sequência calculada de apoios. A habilidade privilegia eficiência, continuidade e segurança, não espetáculo. Ela não concede aderência sobrenatural, voo ou força para atravessar estruturas incompatíveis. Ambientes abertos, superfícies frágeis, ausência de pontos de apoio e perseguição por oponentes mais rápidos continuam limitando a mobilidade.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="pericia-em-parkour-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="pericia-em-parkour-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="pericia-em-parkour-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="pericia-em-parkour-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Leitura de Rota</span><p>O personagem identifica trajetos acessíveis e atravessa obstáculos urbanos simples em até 4 quadrados, utilizando saltos de precisão, escalada curta e passagem por aberturas. Pode manter corrida sobre terreno irregular sem perder toda a velocidade. A técnica exige contato físico com superfícies adequadas. Chuva, óleo, vidro quebrado e estruturas instáveis aumentam o risco. Depois de três travessias rápidas, a respiração e os braços precisam de 1 turno de recuperação.</p></div></section><section class="level-pane" data-pane="pericia-em-parkour-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Fluxo Urbano</span><p>A rota alcança até 7 quadrados e pode incluir duas mudanças de altura ou direção. O personagem sobe fachadas acessíveis, atravessa vãos, desliza sob obstáculos e utiliza o próprio impulso para alcançar plataformas. Uma perseguição em ambiente favorável torna-se mais eficiente, mas não supera automaticamente quem possui velocidade superior. Carregar outra pessoa reduz pela metade o alcance e aumenta o risco de queda.</p></div></section><section class="level-pane" data-pane="pericia-em-parkour-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Cartografia Corporal</span><p>O personagem lê rapidamente um conjunto de estruturas e constrói uma rota de até 11 quadrados entre pontos visíveis. Uma vez por confronto, atravessa um setor urbano sem interromper o movimento, desde que existam apoios contínuos e compatíveis. Depois da sequência, sofre fadiga nos braços, pernas e sistema vestibular por 2 turnos. Barreiras lisas, campos de força, áreas vazias e destruição do cenário ainda encerram a rota.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="maestria-corporal"
+         data-search="Super-Agilidade Mudança de direção, coordenação e resposta corporal aprimorada R$ 10,00 AGILIDADE COORDENAÇÃO REAÇÃO Super-Agilidade amplia a capacidade de acelerar, frear, mudar de direção e coordenar diferentes partes do corpo sem perder completamente o equilíbrio. O privilégio melhora a qualidade do movimento, mas não fornece supervelocidade, percepção temporal ou esquiva automática. O personagem ainda precisa perceber o perigo, possuir espaço e conseguir fisicamente executar a reação. Ferimentos, contenções, gravidade, fadiga e ataques em área reduzem a vantagem. A agilidade funciona como ferramenta de controle, não como garantia de que nenhum golpe alcançará o portador. Níveis I e II Coordenação Acelerada O personagem realiza mudanças rápidas de postura, evita colisões simples e reposiciona-se em até 3 quadrados com maior controle. Pode sacar, guardar ou trocar um objeto durante o movimento quando a ação for simples. A habilidade não permite reagir a projéteis já disparados sem percepção prévia. Depois de quatro mudanças bruscas, panturrilhas e quadris acumulam tensão, reduzindo o deslocamento seguinte. Níveis III e IV Resposta Cinética O controle alcança até 6 quadrados e permite duas mudanças de direção durante uma corrida, salto ou evasão. O personagem recupera equilíbrio depois de impactos moderados e acompanha adversários rápidos pela trajetória, não por velocidade igual. Uma vez a cada 3 turnos, pode corrigir uma falha de posicionamento em 1 quadrado. Terreno instável, cegueira e ataques amplos continuam limitando o recurso. Nível V Precisão Motora O personagem executa movimentos complexos em até 9 quadrados, alternando aceleração, frenagem e postura com desperdício mínimo. Uma vez por confronto, realiza uma resposta corporal máxima contra uma ação percebida, reposicionando-se antes do impacto quando existir rota livre. A técnica não atravessa objetos nem supera imobilização. Depois do uso, o sistema muscular entra em sobrecarga e reduz a agilidade durante 2 turnos." id="privilegio-super-agilidade">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-03.04</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Mudança de direção, coordenação e resposta corporal aprimorada</span>
+      <h3>Super-Agilidade</h3>
+      <div class="card-tags"><span>AGILIDADE</span><span>COORDENAÇÃO</span><span>REAÇÃO</span></div>
+    </div>
+    <span class="price-tag">R$ 10,00</span>
+  </header>
+  <div class="card-copy"><p>Super-Agilidade amplia a capacidade de acelerar, frear, mudar de direção e coordenar diferentes partes do corpo sem perder completamente o equilíbrio. O privilégio melhora a qualidade do movimento, mas não fornece supervelocidade, percepção temporal ou esquiva automática. O personagem ainda precisa perceber o perigo, possuir espaço e conseguir fisicamente executar a reação. Ferimentos, contenções, gravidade, fadiga e ataques em área reduzem a vantagem. A agilidade funciona como ferramenta de controle, não como garantia de que nenhum golpe alcançará o portador.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="super-agilidade-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="super-agilidade-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="super-agilidade-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="super-agilidade-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Coordenação Acelerada</span><p>O personagem realiza mudanças rápidas de postura, evita colisões simples e reposiciona-se em até 3 quadrados com maior controle. Pode sacar, guardar ou trocar um objeto durante o movimento quando a ação for simples. A habilidade não permite reagir a projéteis já disparados sem percepção prévia. Depois de quatro mudanças bruscas, panturrilhas e quadris acumulam tensão, reduzindo o deslocamento seguinte.</p></div></section><section class="level-pane" data-pane="super-agilidade-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Resposta Cinética</span><p>O controle alcança até 6 quadrados e permite duas mudanças de direção durante uma corrida, salto ou evasão. O personagem recupera equilíbrio depois de impactos moderados e acompanha adversários rápidos pela trajetória, não por velocidade igual. Uma vez a cada 3 turnos, pode corrigir uma falha de posicionamento em 1 quadrado. Terreno instável, cegueira e ataques amplos continuam limitando o recurso.</p></div></section><section class="level-pane" data-pane="super-agilidade-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Precisão Motora</span><p>O personagem executa movimentos complexos em até 9 quadrados, alternando aceleração, frenagem e postura com desperdício mínimo. Uma vez por confronto, realiza uma resposta corporal máxima contra uma ação percebida, reposicionando-se antes do impacto quando existir rota livre. A técnica não atravessa objetos nem supera imobilização. Depois do uso, o sistema muscular entra em sobrecarga e reduz a agilidade durante 2 turnos.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="maestria-corporal"
+         data-search="Super-Flexibilidade Amplitude articular, elasticidade muscular e evasão de contenções R$ 10,00 FLEXIBILIDADE CONTENÇÃO AMPLITUDE Super-Flexibilidade amplia a amplitude segura de articulações, coluna e grupos musculares, permitindo ao personagem ocupar espaços incomuns, reduzir o impacto de torções e escapar de determinadas contenções. A habilidade não transforma o corpo em borracha, não permite alongamento sobrenatural e não elimina risco de fratura. Pressão excessiva, imobilizadores rígidos, dor, frio e lesões anteriores continuam capazes de limitar o movimento. O privilégio melhora acesso, postura e recuperação, mas depende de técnica e consciência corporal. Níveis I e II Amplitude Funcional O personagem executa posturas, passagens estreitas e movimentos articulares acima da média humana, reduzindo o risco de distensão em manobras moderadas. Pode escapar de agarrões simples quando houver espaço para girar ombros, quadris ou punhos. Algemas, amarras especializadas e força muito superior continuam eficazes. Manter posições extremas por mais de 2 turnos provoca dor e perda de força. Níveis III e IV Elasticidade Treinada A amplitude corporal permite atravessar espaços reduzidos, absorver parte de torções e realizar evasões técnicas contra contenções intermediárias. O personagem consegue deslocar temporariamente uma articulação para escapar, mas precisa de 1 turno para reposicioná-la e sofre dor. A habilidade não funciona quando todo o corpo está prensado ou quando a contenção impede qualquer movimento. Nível V Controle Articular Extremo O personagem combina flexibilidade, respiração e força localizada para reduzir danos de quedas, agarrões e torções. Uma vez por confronto, escapa de uma contenção física de potência equivalente quando existir uma abertura real, ficando com força e precisão reduzidas por 2 turnos. Correntes rígidas, campos, paralisia e esmagamento completo continuam impossíveis de contornar apenas com flexibilidade." id="privilegio-super-flexibilidade">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-03.05</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Amplitude articular, elasticidade muscular e evasão de contenções</span>
+      <h3>Super-Flexibilidade</h3>
+      <div class="card-tags"><span>FLEXIBILIDADE</span><span>CONTENÇÃO</span><span>AMPLITUDE</span></div>
+    </div>
+    <span class="price-tag">R$ 10,00</span>
+  </header>
+  <div class="card-copy"><p>Super-Flexibilidade amplia a amplitude segura de articulações, coluna e grupos musculares, permitindo ao personagem ocupar espaços incomuns, reduzir o impacto de torções e escapar de determinadas contenções. A habilidade não transforma o corpo em borracha, não permite alongamento sobrenatural e não elimina risco de fratura. Pressão excessiva, imobilizadores rígidos, dor, frio e lesões anteriores continuam capazes de limitar o movimento. O privilégio melhora acesso, postura e recuperação, mas depende de técnica e consciência corporal.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="super-flexibilidade-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="super-flexibilidade-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="super-flexibilidade-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="super-flexibilidade-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Amplitude Funcional</span><p>O personagem executa posturas, passagens estreitas e movimentos articulares acima da média humana, reduzindo o risco de distensão em manobras moderadas. Pode escapar de agarrões simples quando houver espaço para girar ombros, quadris ou punhos. Algemas, amarras especializadas e força muito superior continuam eficazes. Manter posições extremas por mais de 2 turnos provoca dor e perda de força.</p></div></section><section class="level-pane" data-pane="super-flexibilidade-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Elasticidade Treinada</span><p>A amplitude corporal permite atravessar espaços reduzidos, absorver parte de torções e realizar evasões técnicas contra contenções intermediárias. O personagem consegue deslocar temporariamente uma articulação para escapar, mas precisa de 1 turno para reposicioná-la e sofre dor. A habilidade não funciona quando todo o corpo está prensado ou quando a contenção impede qualquer movimento.</p></div></section><section class="level-pane" data-pane="super-flexibilidade-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Controle Articular Extremo</span><p>O personagem combina flexibilidade, respiração e força localizada para reduzir danos de quedas, agarrões e torções. Uma vez por confronto, escapa de uma contenção física de potência equivalente quando existir uma abertura real, ficando com força e precisão reduzidas por 2 turnos. Correntes rígidas, campos, paralisia e esmagamento completo continuam impossíveis de contornar apenas com flexibilidade.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+</div>
+</section>
+
+<section class="category-block theme-amber" id="categoria-privilegios-narrativos"
+         data-category-section="privilegios-narrativos">
+  <header class="category-header">
+    <div class="category-mark">04</div>
+    <div>
+      <span class="category-code">NAR // ÂMBAR</span>
+      <h2>Privilégios Narrativos</h2>
+      <p>Vínculos, reputação, mutações e recursos especiais</p>
+    </div>
+    <span class="category-count">04 registros</span>
+  </header>
+  <div class="category-intro">
+    <p>Registros narrativos alteram a posição social, a história, as possibilidades de construção ou o acesso a recursos de um personagem. Eles não substituem capacidades mecânicas nem eliminam a necessidade de aprovação. Cada privilégio introduz responsabilidades, riscos, consequências públicas e novas formas de ser localizado, cobrado ou manipulado dentro da Terra Axial.</p>
+    
+  </div>
+  <div class="category-list">
+<article class="privilege-card" data-card data-category="privilegios-narrativos"
+         data-search="Linhagem Canônica Descendência reconhecida de uma figura relevante da Terra Axial R$ 15,00 NARRATIVO LINHAGEM APROVAÇÃO A Linhagem Canônica permite que o personagem seja descendente biológico, adotivo, ritual ou publicamente reconhecido de alguém que participou da história da Terra Axial. O privilégio concede sobrenome, vínculos, registros, expectativas e consequências narrativas, não uma transferência automática de poderes. Famílias, facções, inimigos e instituições podem reagir ao personagem antes mesmo de conhecê-lo, projetando sobre ele dívidas, promessas, medo ou esperança. A descendência precisa ser compatível com a cronologia e permanece sujeita à aprovação administrativa. Riqueza, cargos, equipamentos, influência política e capacidades do ancestral não fazem parte da aquisição. Qualquer herança material ou técnica deve existir em outro recurso aprovado. A linhagem também pode produzir rejeição, cobrança pública e perseguição, especialmente quando o nome estiver ligado a crimes, guerras ou traições. O privilégio estabelece uma posição no mundo e obriga o personagem a conviver com ela." id="privilegio-linhagem-canonica">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-04.01</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Descendência reconhecida de uma figura relevante da Terra Axial</span>
+      <h3>Linhagem Canônica</h3>
+      <div class="card-tags"><span>NARRATIVO</span><span>LINHAGEM</span><span>APROVAÇÃO</span></div>
+    </div>
+    <span class="price-tag">R$ 15,00</span>
+  </header>
+  <div class="card-copy"><p>A Linhagem Canônica permite que o personagem seja descendente biológico, adotivo, ritual ou publicamente reconhecido de alguém que participou da história da Terra Axial. O privilégio concede sobrenome, vínculos, registros, expectativas e consequências narrativas, não uma transferência automática de poderes. Famílias, facções, inimigos e instituições podem reagir ao personagem antes mesmo de conhecê-lo, projetando sobre ele dívidas, promessas, medo ou esperança. A descendência precisa ser compatível com a cronologia e permanece sujeita à aprovação administrativa.</p><p>Riqueza, cargos, equipamentos, influência política e capacidades do ancestral não fazem parte da aquisição. Qualquer herança material ou técnica deve existir em outro recurso aprovado. A linhagem também pode produzir rejeição, cobrança pública e perseguição, especialmente quando o nome estiver ligado a crimes, guerras ou traições. O privilégio estabelece uma posição no mundo e obriga o personagem a conviver com ela.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="privilegios-narrativos"
+         data-search="Mutação Secundária Segundo conjunto mutante com evolução limitada ao Nível II R$ 25,00 + pacote MUTANTES NÍVEL II PACOTE ADICIONAL A Mutação Secundária é exclusiva para personagens Mutantes e representa uma nova expressão do Gene-X que se manifesta depois do pacote principal. O portador pode adquirir um pacote do mercado nas categorias Aprimorados ou Mutantes, mantendo origem, fraquezas, estética e progressão próprias. O segundo conjunto evolui somente até o Nível II, mesmo quando a mutação principal alcançar níveis superiores. As capacidades não se fundem automaticamente e não autorizam criação de técnicas híbridas sem análise e aprovação específicas. O valor básico do privilégio é somado ao preço do pacote escolhido. Pacotes disponíveis apenas por formulário possuem custo fixo adicional de R$ 50,00 quando aprovados para esta função. A aquisição não permite um terceiro conjunto, não remove limitações e não transforma habilidades incompatíveis em uma única manifestação. Sobrecarga genética, conflitos fisiológicos e fraquezas de ambos os pacotes continuam existindo em jogo." id="privilegio-mutacao-secundaria">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-04.02</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Segundo conjunto mutante com evolução limitada ao Nível II</span>
+      <h3>Mutação Secundária</h3>
+      <div class="card-tags"><span>MUTANTES</span><span>NÍVEL II</span><span>PACOTE ADICIONAL</span></div>
+    </div>
+    <span class="price-tag">R$ 25,00 + pacote</span>
+  </header>
+  <div class="card-copy"><p>A Mutação Secundária é exclusiva para personagens Mutantes e representa uma nova expressão do Gene-X que se manifesta depois do pacote principal. O portador pode adquirir um pacote do mercado nas categorias Aprimorados ou Mutantes, mantendo origem, fraquezas, estética e progressão próprias. O segundo conjunto evolui somente até o Nível II, mesmo quando a mutação principal alcançar níveis superiores. As capacidades não se fundem automaticamente e não autorizam criação de técnicas híbridas sem análise e aprovação específicas.</p><p>O valor básico do privilégio é somado ao preço do pacote escolhido. Pacotes disponíveis apenas por formulário possuem custo fixo adicional de R$ 50,00 quando aprovados para esta função. A aquisição não permite um terceiro conjunto, não remove limitações e não transforma habilidades incompatíveis em uma única manifestação. Sobrecarga genética, conflitos fisiológicos e fraquezas de ambos os pacotes continuam existindo em jogo.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="privilegios-narrativos"
+         data-search="Recurso Suplementar Equipamento, artefato ou objeto complementar ao pacote principal Valor variável OBJETO VARIÁVEL AVALIAÇÃO Recurso Suplementar é qualquer objeto que acrescente possibilidades ao personagem sem substituir a origem ou a lógica do pacote principal. Pode assumir forma de arma, armadura, equipamento tecnológico, amuleto, artefato místico, prótese, veículo ou instrumento de investigação. O valor varia conforme potência, versatilidade, raridade, progressão, autonomia e dificuldade de neutralização. Todo recurso precisa apresentar origem, funcionamento, abastecimento, alcance, capacidades, fraquezas e consequências para que possa ser avaliado de maneira equilibrada. O objeto pode ser obtido pelo mercado ou por tramas oficiais conduzidas pela Organização. Adquirir o privilégio não garante que qualquer conceito será aceito e não permite copiar relíquias únicas sem adaptação. Roubo, quebra, falta de energia, manutenção, selamento e incompatibilidade continuam sendo contramedidas possíveis. Recursos suplementares são extensões narrativas do personagem e precisam existir fisicamente dentro da história." id="privilegio-recurso-suplementar">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-04.03</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Equipamento, artefato ou objeto complementar ao pacote principal</span>
+      <h3>Recurso Suplementar</h3>
+      <div class="card-tags"><span>OBJETO</span><span>VARIÁVEL</span><span>AVALIAÇÃO</span></div>
+    </div>
+    <span class="price-tag">Valor variável</span>
+  </header>
+  <div class="card-copy"><p>Recurso Suplementar é qualquer objeto que acrescente possibilidades ao personagem sem substituir a origem ou a lógica do pacote principal. Pode assumir forma de arma, armadura, equipamento tecnológico, amuleto, artefato místico, prótese, veículo ou instrumento de investigação. O valor varia conforme potência, versatilidade, raridade, progressão, autonomia e dificuldade de neutralização. Todo recurso precisa apresentar origem, funcionamento, abastecimento, alcance, capacidades, fraquezas e consequências para que possa ser avaliado de maneira equilibrada.</p><p>O objeto pode ser obtido pelo mercado ou por tramas oficiais conduzidas pela Organização. Adquirir o privilégio não garante que qualquer conceito será aceito e não permite copiar relíquias únicas sem adaptação. Roubo, quebra, falta de energia, manutenção, selamento e incompatibilidade continuam sendo contramedidas possíveis. Recursos suplementares são extensões narrativas do personagem e precisam existir fisicamente dentro da história.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="privilegios-narrativos"
+         data-search="Veterania Reputação conquistada no Torneio dos Campeões da Fornalha R$ 20,00 REPUTAÇÃO TORNEIO NARRATIVO Veterania reconhece personagens que venceram partidas, etapas ou edições relevantes do Torneio dos Campeões da Fornalha. O nome do competidor circula entre caravanas, apostadores, organizadores, antigos rivais e espectadores que testemunharam sua sobrevivência. A reputação pode abrir diálogos, despertar respeito, criar inimigos ou alterar a forma como uma luta é anunciada. Ela não aumenta atributos, não concede técnicas, não garante autoridade institucional e não obriga outros personagens a admirarem o veterano. O histórico precisa indicar qual competição foi vencida e como o resultado se encaixa na cronologia. Derrotas públicas, controvérsias, acusações e rivalidades também podem acompanhar o título. A vantagem existe no campo narrativo: o personagem entra em uma cena carregando um passado conhecido, mas ainda precisa sustentar a própria reputação através de decisões, desempenho e consequências atuais." id="privilegio-veterania">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-04.04</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Reputação conquistada no Torneio dos Campeões da Fornalha</span>
+      <h3>Veterania</h3>
+      <div class="card-tags"><span>REPUTAÇÃO</span><span>TORNEIO</span><span>NARRATIVO</span></div>
+    </div>
+    <span class="price-tag">R$ 20,00</span>
+  </header>
+  <div class="card-copy"><p>Veterania reconhece personagens que venceram partidas, etapas ou edições relevantes do Torneio dos Campeões da Fornalha. O nome do competidor circula entre caravanas, apostadores, organizadores, antigos rivais e espectadores que testemunharam sua sobrevivência. A reputação pode abrir diálogos, despertar respeito, criar inimigos ou alterar a forma como uma luta é anunciada. Ela não aumenta atributos, não concede técnicas, não garante autoridade institucional e não obriga outros personagens a admirarem o veterano.</p><p>O histórico precisa indicar qual competição foi vencida e como o resultado se encaixa na cronologia. Derrotas públicas, controvérsias, acusações e rivalidades também podem acompanhar o título. A vantagem existe no campo narrativo: o personagem entra em uma cena carregando um passado conhecido, mas ainda precisa sustentar a própria reputação através de decisões, desempenho e consequências atuais.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+</div>
+</section>
+
+<section class="category-block theme-violet" id="categoria-sentidos-apurados"
+         data-category-section="sentidos-apurados">
+  <header class="category-header">
+    <div class="category-mark">05</div>
+    <div>
+      <span class="category-code">SEN // VIOLETA</span>
+      <h2>Sentidos Apurados</h2>
+      <p>Percepção ampliada e leitura do ambiente</p>
+    </div>
+    <span class="category-count">07 registros</span>
+  </header>
+  <div class="category-intro">
+    <p>Sentidos apurados ampliam a coleta de informações, mas não convertem percepção em conhecimento absoluto. Barreiras, ruído, ausência de partículas, camuflagem, isolamento, sobrecarga e interferências específicas continuam funcionando como contramedidas. A informação percebida ainda precisa ser interpretada pelo jogador e não garante reação quando o corpo estiver impedido de agir.</p>
+    
+  </div>
+  <div class="category-list">
+<article class="privilege-card" data-card data-category="sentidos-apurados"
+         data-search="Audição Apurada Separação de frequências, localização sonora e leitura de ritmo R$ 5,00 SENTIDO SOM LOCALIZAÇÃO Audição Apurada amplia alcance, seletividade e capacidade de reconhecer padrões sonoros. O personagem percebe murmúrios, passos, respiração, mecanismos, mudanças de pressão e batimentos quando existe caminho acústico entre ele e a fonte. A habilidade não atravessa campos de silêncio, isolamento especializado ou estruturas capazes de absorver vibração. Explosões, frequências agudas, multidões e ambientes industriais podem saturar o ouvido, causando dor, perda de equilíbrio e necessidade de reduzir a sensibilidade. Níveis I e II Escuta Seletiva O personagem identifica conversas baixas, passos e objetos em movimento dentro de 10 quadrados quando o ambiente não possui ruído dominante. Pode concentrar-se numa fonte para reconhecer direção e distância aproximada. Paredes finas abafam, mas não eliminam sons intensos. Ataques sônicos e explosões próximas provocam sobrecarga e reduzem a audição durante 1 turno. Níveis III e IV Mapeamento Acústico A percepção alcança até 20 quadrados e separa até três fontes simultâneas. O personagem reconhece alterações respiratórias, batimentos a curta distância e preparação de armas ou mecanismos. Pode acompanhar um alvo oculto pelo som enquanto ele continuar se movendo. Imobilidade, isolamento, chuva intensa e ruído artificial continuam confundindo a localização. Nível V Precisão Frequencial A audição distingue sons sutis em até 30 quadrados, localiza sua origem e acompanha mudanças de ritmo quase imediatas. Uma vez por confronto, o personagem pode concentrar toda a percepção para antecipar uma aproximação sonora ou identificar um mecanismo oculto. Depois disso, fica vulnerável a sobrecarga por 2 turnos. A habilidade não revela alvos completamente silenciosos nem substitui visão." id="privilegio-audicao-apurada">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-05.01</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Separação de frequências, localização sonora e leitura de ritmo</span>
+      <h3>Audição Apurada</h3>
+      <div class="card-tags"><span>SENTIDO</span><span>SOM</span><span>LOCALIZAÇÃO</span></div>
+    </div>
+    <span class="price-tag">R$ 5,00</span>
+  </header>
+  <div class="card-copy"><p>Audição Apurada amplia alcance, seletividade e capacidade de reconhecer padrões sonoros. O personagem percebe murmúrios, passos, respiração, mecanismos, mudanças de pressão e batimentos quando existe caminho acústico entre ele e a fonte. A habilidade não atravessa campos de silêncio, isolamento especializado ou estruturas capazes de absorver vibração. Explosões, frequências agudas, multidões e ambientes industriais podem saturar o ouvido, causando dor, perda de equilíbrio e necessidade de reduzir a sensibilidade.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="audicao-apurada-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="audicao-apurada-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="audicao-apurada-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="audicao-apurada-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Escuta Seletiva</span><p>O personagem identifica conversas baixas, passos e objetos em movimento dentro de 10 quadrados quando o ambiente não possui ruído dominante. Pode concentrar-se numa fonte para reconhecer direção e distância aproximada. Paredes finas abafam, mas não eliminam sons intensos. Ataques sônicos e explosões próximas provocam sobrecarga e reduzem a audição durante 1 turno.</p></div></section><section class="level-pane" data-pane="audicao-apurada-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Mapeamento Acústico</span><p>A percepção alcança até 20 quadrados e separa até três fontes simultâneas. O personagem reconhece alterações respiratórias, batimentos a curta distância e preparação de armas ou mecanismos. Pode acompanhar um alvo oculto pelo som enquanto ele continuar se movendo. Imobilidade, isolamento, chuva intensa e ruído artificial continuam confundindo a localização.</p></div></section><section class="level-pane" data-pane="audicao-apurada-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Precisão Frequencial</span><p>A audição distingue sons sutis em até 30 quadrados, localiza sua origem e acompanha mudanças de ritmo quase imediatas. Uma vez por confronto, o personagem pode concentrar toda a percepção para antecipar uma aproximação sonora ou identificar um mecanismo oculto. Depois disso, fica vulnerável a sobrecarga por 2 turnos. A habilidade não revela alvos completamente silenciosos nem substitui visão.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="sentidos-apurados"
+         data-search="Infravisão Leitura de calor e variações do espectro infravermelho R$ 5,00 SENTIDO TÉRMICO ESPECTRO Infravisão permite acessar a porção térmica do espectro e perceber fontes de calor, superfícies aquecidas e corpos de sangue quente em condições onde a visão comum falha. A capacidade funciona melhor em ambientes frios ou escuros, nos quais diferenças de temperatura permanecem claras. Incêndios, motores, vapor, isolamento térmico e criaturas sem calor corporal podem ocultar ou distorcer a leitura. A visão térmica não identifica cores, textos ou rostos com a mesma precisão da visão comum e não atravessa qualquer material de maneira indiscriminada. Níveis I e II Contraste Térmico O personagem enxerga assinaturas de calor dentro de 8 quadrados e se orienta em escuridão quando existem diferenças térmicas suficientes. Pode distinguir corpo vivo, máquina quente e superfície recém-tocada, mas não identifica detalhes faciais. Fontes intensas produzem manchas e reduzem a leitura por 1 turno. Níveis III e IV Rastreamento Infravermelho A leitura alcança 15 quadrados e acompanha até três assinaturas móveis. Calor residual permite perceber passagem recente, pegadas e equipamentos utilizados. Materiais finos podem revelar uma silhueta térmica quando não possuem isolamento, mas paredes densas, água e blindagem bloqueiam o efeito. A habilidade continua vulnerável a chamarizes de calor. Nível V Cartografia Térmica O personagem mapeia variações em até 25 quadrados e distingue mudanças mínimas de temperatura, auxiliando na localização de alvos ocultos ou mecanismos superaquecidos. Uma vez por confronto, concentra-se por 1 turno para observar através de uma cobertura fina e não isolante. O esforço produz fadiga ocular e não permite atravessar múltiplas paredes, campos ou materiais especializados." id="privilegio-infravisao">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-05.02</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Leitura de calor e variações do espectro infravermelho</span>
+      <h3>Infravisão</h3>
+      <div class="card-tags"><span>SENTIDO</span><span>TÉRMICO</span><span>ESPECTRO</span></div>
+    </div>
+    <span class="price-tag">R$ 5,00</span>
+  </header>
+  <div class="card-copy"><p>Infravisão permite acessar a porção térmica do espectro e perceber fontes de calor, superfícies aquecidas e corpos de sangue quente em condições onde a visão comum falha. A capacidade funciona melhor em ambientes frios ou escuros, nos quais diferenças de temperatura permanecem claras. Incêndios, motores, vapor, isolamento térmico e criaturas sem calor corporal podem ocultar ou distorcer a leitura. A visão térmica não identifica cores, textos ou rostos com a mesma precisão da visão comum e não atravessa qualquer material de maneira indiscriminada.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="infravisao-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="infravisao-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="infravisao-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="infravisao-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Contraste Térmico</span><p>O personagem enxerga assinaturas de calor dentro de 8 quadrados e se orienta em escuridão quando existem diferenças térmicas suficientes. Pode distinguir corpo vivo, máquina quente e superfície recém-tocada, mas não identifica detalhes faciais. Fontes intensas produzem manchas e reduzem a leitura por 1 turno.</p></div></section><section class="level-pane" data-pane="infravisao-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Rastreamento Infravermelho</span><p>A leitura alcança 15 quadrados e acompanha até três assinaturas móveis. Calor residual permite perceber passagem recente, pegadas e equipamentos utilizados. Materiais finos podem revelar uma silhueta térmica quando não possuem isolamento, mas paredes densas, água e blindagem bloqueiam o efeito. A habilidade continua vulnerável a chamarizes de calor.</p></div></section><section class="level-pane" data-pane="infravisao-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Cartografia Térmica</span><p>O personagem mapeia variações em até 25 quadrados e distingue mudanças mínimas de temperatura, auxiliando na localização de alvos ocultos ou mecanismos superaquecidos. Uma vez por confronto, concentra-se por 1 turno para observar através de uma cobertura fina e não isolante. O esforço produz fadiga ocular e não permite atravessar múltiplas paredes, campos ou materiais especializados.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="sentidos-apurados"
+         data-search="Olfato Apurado Rastreamento químico, identificação de substâncias e assinatura pessoal R$ 5,00 SENTIDO QUÍMICO RASTRO Olfato Apurado amplia a leitura de partículas presentes no ar, em superfícies, alimentos e fluidos. O personagem reconhece pessoas conhecidas, sangue, combustíveis, drogas, venenos e alterações ambientais quando existe material detectável. Seguir um rastro depende de vento, chuva, limpeza, tempo decorrido e contaminação por outros odores. Fumaça, produtos químicos intensos e ambientes esterilizados podem sobrecarregar ou apagar a assinatura. A percepção indica presença e direção, não composição completa ou intenção da pessoa rastreada. Níveis I e II Reconhecimento Químico O personagem identifica odores conhecidos e presenças recentes dentro de 8 quadrados. Pode distinguir sangue, combustível, fumaça ou substância tóxica evidente e seguir um rastro fresco por curto percurso. Máscaras, vento e chuva reduzem a precisão. Odores concentrados provocam náusea e bloqueiam a leitura durante 1 turno. Níveis III e IV Rastreamento de Assinatura A percepção alcança 15 quadrados e separa diferentes aromas em ambiente movimentado. O personagem acompanha uma assinatura conhecida por várias áreas enquanto restarem partículas suficientes e reconhece adulterações em comida ou bebida. A habilidade não identifica substâncias nunca encontradas com precisão científica e pode ser enganada por misturas ou odores artificiais. Nível V Cartografia Olfativa O portador distingue assinaturas específicas em até 20 quadrados e reconstrói a direção provável de um rastro interrompido. Pode estimar se alguém passou recentemente, estava ferido ou carregava material conhecido. Uma vez por confronto, isola uma assinatura entre muitas, sofrendo sobrecarga depois da análise. Ambientes selados, limpeza total e teletransporte continuam rompendo o rastro." id="privilegio-olfato-apurado">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-05.03</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Rastreamento químico, identificação de substâncias e assinatura pessoal</span>
+      <h3>Olfato Apurado</h3>
+      <div class="card-tags"><span>SENTIDO</span><span>QUÍMICO</span><span>RASTRO</span></div>
+    </div>
+    <span class="price-tag">R$ 5,00</span>
+  </header>
+  <div class="card-copy"><p>Olfato Apurado amplia a leitura de partículas presentes no ar, em superfícies, alimentos e fluidos. O personagem reconhece pessoas conhecidas, sangue, combustíveis, drogas, venenos e alterações ambientais quando existe material detectável. Seguir um rastro depende de vento, chuva, limpeza, tempo decorrido e contaminação por outros odores. Fumaça, produtos químicos intensos e ambientes esterilizados podem sobrecarregar ou apagar a assinatura. A percepção indica presença e direção, não composição completa ou intenção da pessoa rastreada.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="olfato-apurado-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="olfato-apurado-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="olfato-apurado-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="olfato-apurado-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Reconhecimento Químico</span><p>O personagem identifica odores conhecidos e presenças recentes dentro de 8 quadrados. Pode distinguir sangue, combustível, fumaça ou substância tóxica evidente e seguir um rastro fresco por curto percurso. Máscaras, vento e chuva reduzem a precisão. Odores concentrados provocam náusea e bloqueiam a leitura durante 1 turno.</p></div></section><section class="level-pane" data-pane="olfato-apurado-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Rastreamento de Assinatura</span><p>A percepção alcança 15 quadrados e separa diferentes aromas em ambiente movimentado. O personagem acompanha uma assinatura conhecida por várias áreas enquanto restarem partículas suficientes e reconhece adulterações em comida ou bebida. A habilidade não identifica substâncias nunca encontradas com precisão científica e pode ser enganada por misturas ou odores artificiais.</p></div></section><section class="level-pane" data-pane="olfato-apurado-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Cartografia Olfativa</span><p>O portador distingue assinaturas específicas em até 20 quadrados e reconstrói a direção provável de um rastro interrompido. Pode estimar se alguém passou recentemente, estava ferido ou carregava material conhecido. Uma vez por confronto, isola uma assinatura entre muitas, sofrendo sobrecarga depois da análise. Ambientes selados, limpeza total e teletransporte continuam rompendo o rastro.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="sentidos-apurados"
+         data-search="Percepção / Sexto Sentido Alerta instintivo de perigo e antecipação limitada de ataques R$ 20,00 SENTIDO PERIGO REAÇÃO Percepção funciona como alerta instintivo diante de ameaça imediata, reunindo sinais corporais, ambientais e possivelmente extrassensoriais antes que o personagem consiga identificar a origem do perigo. O privilégio não revela o futuro, o tipo de ataque ou a posição exata do agressor. Ele produz tensão, dor, arrepio, mudança de foco ou impulso para reagir. A antecipação só ajuda quando existe possibilidade física de movimento; imobilização, inconsciência, área sem rota de fuga e ataques inevitáveis continuam alcançando o portador. Níveis I e II Alerta Instintivo O personagem pode antecipar até dois ataques por combate, recebendo um aviso breve antes que a ação se conclua. O alerta não indica natureza ou direção exata e exige que o perigo esteja ligado diretamente ao portador. Emboscadas, disparos e golpes podem ser percebidos, mas a reação ainda depende de espaço, velocidade e estado físico. Depois das duas ativações, o sentido fica saturado. Níveis III e IV Leitura de Hostilidade A percepção reconhece mudanças hostis, armadilhas próximas e ameaças em preparação, permitindo antecipar até três ataques por combate. O aviso se torna mais claro quanto à direção geral, embora continue incapaz de explicar o mecanismo. A habilidade pode falhar diante de ações sem intenção consciente, fenômenos naturais ou ataques em área que não tenham o personagem como alvo principal. Nível V Pressentimento de Ruptura O personagem antecipa até quatro ataques por combate e percebe perigos imediatos mesmo sem linha de visão. Uma vez por confronto, pode interromper a própria ação para reagir ao alerta, desde que fisicamente capaz. O sentido não garante sucesso, não atravessa nulificação e pode ser confundido por múltiplas ameaças simultâneas. Depois da quarta ativação, o portador sofre dor, ansiedade e perda de foco." id="privilegio-percepcao-sexto-sentido">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-05.04</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Alerta instintivo de perigo e antecipação limitada de ataques</span>
+      <h3>Percepção / Sexto Sentido</h3>
+      <div class="card-tags"><span>SENTIDO</span><span>PERIGO</span><span>REAÇÃO</span></div>
+    </div>
+    <span class="price-tag">R$ 20,00</span>
+  </header>
+  <div class="card-copy"><p>Percepção funciona como alerta instintivo diante de ameaça imediata, reunindo sinais corporais, ambientais e possivelmente extrassensoriais antes que o personagem consiga identificar a origem do perigo. O privilégio não revela o futuro, o tipo de ataque ou a posição exata do agressor. Ele produz tensão, dor, arrepio, mudança de foco ou impulso para reagir. A antecipação só ajuda quando existe possibilidade física de movimento; imobilização, inconsciência, área sem rota de fuga e ataques inevitáveis continuam alcançando o portador.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="percepcao-sexto-sentido-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="percepcao-sexto-sentido-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="percepcao-sexto-sentido-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="percepcao-sexto-sentido-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Alerta Instintivo</span><p>O personagem pode antecipar até dois ataques por combate, recebendo um aviso breve antes que a ação se conclua. O alerta não indica natureza ou direção exata e exige que o perigo esteja ligado diretamente ao portador. Emboscadas, disparos e golpes podem ser percebidos, mas a reação ainda depende de espaço, velocidade e estado físico. Depois das duas ativações, o sentido fica saturado.</p></div></section><section class="level-pane" data-pane="percepcao-sexto-sentido-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Leitura de Hostilidade</span><p>A percepção reconhece mudanças hostis, armadilhas próximas e ameaças em preparação, permitindo antecipar até três ataques por combate. O aviso se torna mais claro quanto à direção geral, embora continue incapaz de explicar o mecanismo. A habilidade pode falhar diante de ações sem intenção consciente, fenômenos naturais ou ataques em área que não tenham o personagem como alvo principal.</p></div></section><section class="level-pane" data-pane="percepcao-sexto-sentido-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Pressentimento de Ruptura</span><p>O personagem antecipa até quatro ataques por combate e percebe perigos imediatos mesmo sem linha de visão. Uma vez por confronto, pode interromper a própria ação para reagir ao alerta, desde que fisicamente capaz. O sentido não garante sucesso, não atravessa nulificação e pode ser confundido por múltiplas ameaças simultâneas. Depois da quarta ativação, o portador sofre dor, ansiedade e perda de foco.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="sentidos-apurados"
+         data-search="Sentidos Apurados — Pacote Completo Audição, Infravisão, Olfato, Tato e Visão R$ 35,00 PACOTE COMPLETO 5 SENTIDOS SEM SEXTO SENTIDO O pacote completo reúne cinco sentidos especializados e permite ao personagem cruzar informações visuais, sonoras, térmicas, químicas e táteis. A combinação melhora investigação, rastreamento, percepção de emboscadas e leitura ambiental, mas não concede onisciência. Cada sentido continua sujeito às próprias contramedidas e todos podem ser sobrecarregados simultaneamente por explosões, fumaça, clarões, calor, vibração ou excesso de estímulos. O personagem precisa escolher onde concentrar a atenção para não transformar informação demais em confusão. Percepção / Sexto Sentido não faz parte deste pacote e permanece aquisição separada. O benefício completo representa versatilidade e economia, não aumento automático dos alcances individuais. Barreiras físicas, isolamento e camuflagens adequadas continuam funcionando. Em cenas complexas, o narrador pode exigir que o jogador declare qual sentido está sendo priorizado antes de receber informações específicas." id="privilegio-sentidos-apurados-pacote-completo">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-05.05</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Audição, Infravisão, Olfato, Tato e Visão</span>
+      <h3>Sentidos Apurados — Pacote Completo</h3>
+      <div class="card-tags"><span>PACOTE COMPLETO</span><span>5 SENTIDOS</span><span>SEM SEXTO SENTIDO</span></div>
+    </div>
+    <span class="price-tag">R$ 35,00</span>
+  </header>
+  <div class="card-copy"><p>O pacote completo reúne cinco sentidos especializados e permite ao personagem cruzar informações visuais, sonoras, térmicas, químicas e táteis. A combinação melhora investigação, rastreamento, percepção de emboscadas e leitura ambiental, mas não concede onisciência. Cada sentido continua sujeito às próprias contramedidas e todos podem ser sobrecarregados simultaneamente por explosões, fumaça, clarões, calor, vibração ou excesso de estímulos. O personagem precisa escolher onde concentrar a atenção para não transformar informação demais em confusão.</p><p>Percepção / Sexto Sentido não faz parte deste pacote e permanece aquisição separada. O benefício completo representa versatilidade e economia, não aumento automático dos alcances individuais. Barreiras físicas, isolamento e camuflagens adequadas continuam funcionando. Em cenas complexas, o narrador pode exigir que o jogador declare qual sentido está sendo priorizado antes de receber informações específicas.</p></div>
+  
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="sentidos-apurados"
+         data-search="Tato Apurado Leitura de textura, pressão, vibração e deslocamento pelo contato R$ 5,00 SENTIDO VIBRAÇÃO CONTATO Tato Apurado aumenta a sensibilidade da pele, articulações e pontos de contato com o ambiente. O personagem reconhece pequenas diferenças de textura, temperatura, pressão, vibração e fluxo de ar, podendo utilizar o chão, paredes ou objetos como extensão da percepção. A habilidade depende de contato ou proximidade física e não substitui visão ou audição. Materiais isolantes, superfícies descontínuas, anestesia, luvas espessas e excesso de vibração reduzem a leitura. Sensibilidade ampliada também torna dor, calor e impacto mais difíceis de ignorar. Níveis I e II Sensibilidade de Contato O personagem identifica textura, temperatura, pulsação e pequenas vibrações mediante contato direto. Pode reconhecer mecanismo ativo, superfície oca ou alteração recente num objeto. A leitura exige alguns segundos e não revela conteúdo interno completo. Dor intensa e materiais isolantes reduzem a precisão. Níveis III e IV Condução Vibratória Ao tocar uma superfície contínua, o personagem percebe passos, impactos e movimentos dentro de 5 quadrados, distinguindo direção aproximada e intensidade. A habilidade falha quando a estrutura possui interrupções, absorção ou vibração constante. Pode ajudar a reagir a aproximações, mas não identifica com precisão pessoas imóveis. Nível V Mapa de Pressão O tato reconhece vibrações e deslocamentos de ar em até 10 quadrados quando existe conexão física ou proximidade adequada. O personagem diferencia peso, ritmo e direção, construindo um mapa parcial do entorno. Uma vez por confronto, mantém essa leitura por 2 turnos em escuridão ou fumaça; depois disso, sofre dormência e sobrecarga sensorial." id="privilegio-tato-apurado">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-05.06</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Leitura de textura, pressão, vibração e deslocamento pelo contato</span>
+      <h3>Tato Apurado</h3>
+      <div class="card-tags"><span>SENTIDO</span><span>VIBRAÇÃO</span><span>CONTATO</span></div>
+    </div>
+    <span class="price-tag">R$ 5,00</span>
+  </header>
+  <div class="card-copy"><p>Tato Apurado aumenta a sensibilidade da pele, articulações e pontos de contato com o ambiente. O personagem reconhece pequenas diferenças de textura, temperatura, pressão, vibração e fluxo de ar, podendo utilizar o chão, paredes ou objetos como extensão da percepção. A habilidade depende de contato ou proximidade física e não substitui visão ou audição. Materiais isolantes, superfícies descontínuas, anestesia, luvas espessas e excesso de vibração reduzem a leitura. Sensibilidade ampliada também torna dor, calor e impacto mais difíceis de ignorar.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="tato-apurado-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="tato-apurado-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="tato-apurado-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="tato-apurado-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Sensibilidade de Contato</span><p>O personagem identifica textura, temperatura, pulsação e pequenas vibrações mediante contato direto. Pode reconhecer mecanismo ativo, superfície oca ou alteração recente num objeto. A leitura exige alguns segundos e não revela conteúdo interno completo. Dor intensa e materiais isolantes reduzem a precisão.</p></div></section><section class="level-pane" data-pane="tato-apurado-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Condução Vibratória</span><p>Ao tocar uma superfície contínua, o personagem percebe passos, impactos e movimentos dentro de 5 quadrados, distinguindo direção aproximada e intensidade. A habilidade falha quando a estrutura possui interrupções, absorção ou vibração constante. Pode ajudar a reagir a aproximações, mas não identifica com precisão pessoas imóveis.</p></div></section><section class="level-pane" data-pane="tato-apurado-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Mapa de Pressão</span><p>O tato reconhece vibrações e deslocamentos de ar em até 10 quadrados quando existe conexão física ou proximidade adequada. O personagem diferencia peso, ritmo e direção, construindo um mapa parcial do entorno. Uma vez por confronto, mantém essa leitura por 2 turnos em escuridão ou fumaça; depois disso, sofre dormência e sobrecarga sensorial.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+
+<article class="privilege-card" data-card data-category="sentidos-apurados"
+         data-search="Visão Apurada Precisão óptica, leitura de detalhes e acompanhamento de movimento R$ 5,00 SENTIDO ÓPTICO DISTÂNCIA Visão Apurada amplia foco, definição, leitura de distância e adaptação a mudanças de luminosidade. O personagem distingue cores, texturas, movimentos e pequenas alterações corporais em alcance superior ao humano comum. A habilidade não atravessa paredes, fumaça opaca, ilusões perfeitas ou camuflagem que elimine completamente o contraste. Proteção contra claridade representa adaptação mais rápida, não imunidade a flashes, lasers ou fontes intensas. Danos nos olhos, fadiga, falta de luz e interferência visual continuam reduzindo a precisão. Níveis I e II Foco Ampliado O personagem distingue detalhes e movimentos visíveis em até 15 quadrados, reconhecendo cores, texturas e objetos pequenos. Adapta-se mais rapidamente a claridade e escuridão moderadas. Cobertura, distância, neblina e movimento rápido ainda reduzem a leitura. Depois de vários minutos de foco extremo, surgem ardência e dor ocular. Níveis III e IV Leitura de Movimento A visão acompanha alvos rápidos e alterações corporais sutis em até 25 quadrados. O personagem identifica pontos frágeis aparentes, mecanismos expostos e trajetórias visíveis, sem descobrir fraquezas ocultas. Pode funcionar em baixa luminosidade quando existe luz residual. Clarões intensos e padrões ilusórios continuam capazes de sobrecarregar a percepção. Nível V Precisão Óptica O personagem alcança definição excepcional em até 35 quadrados, distinguindo objetos parcialmente ocultos e calculando trajetórias visíveis. Uma vez por confronto, concentra-se por 1 turno para analisar uma área e reduzir a vantagem de ocultação comum. A habilidade não vê através de materiais opacos, não revela invisibilidade perfeita e não impede cegueira causada por dano real." id="privilegio-visao-apurada">
+  <div class="card-scan" aria-hidden="true"></div>
+  <header class="card-header">
+    <div class="card-code">PX-05.07</div>
+    <div class="card-heading">
+      <span class="subtitle-tag">Precisão óptica, leitura de detalhes e acompanhamento de movimento</span>
+      <h3>Visão Apurada</h3>
+      <div class="card-tags"><span>SENTIDO</span><span>ÓPTICO</span><span>DISTÂNCIA</span></div>
+    </div>
+    <span class="price-tag">R$ 5,00</span>
+  </header>
+  <div class="card-copy"><p>Visão Apurada amplia foco, definição, leitura de distância e adaptação a mudanças de luminosidade. O personagem distingue cores, texturas, movimentos e pequenas alterações corporais em alcance superior ao humano comum. A habilidade não atravessa paredes, fumaça opaca, ilusões perfeitas ou camuflagem que elimine completamente o contraste. Proteção contra claridade representa adaptação mais rápida, não imunidade a flashes, lasers ou fontes intensas. Danos nos olhos, fadiga, falta de luz e interferência visual continuam reduzindo a precisão.</p></div>
+  <div class="level-system"><div class="level-tabs"><button class="level-tab is-active" data-tab="visao-apurada-0" aria-selected="true" type="button"><small>Níveis I e II</small><strong>I–II</strong></button><button class="level-tab" data-tab="visao-apurada-1" aria-selected="false" type="button"><small>Níveis III e IV</small><strong>III–IV</strong></button><button class="level-tab" data-tab="visao-apurada-2" aria-selected="false" type="button"><small>Nível V</small><strong>V</strong></button></div><div class="level-panes"><section class="level-pane is-active" data-pane="visao-apurada-0"><div class="level-symbol">I</div><div><span class="level-subtitle">Foco Ampliado</span><p>O personagem distingue detalhes e movimentos visíveis em até 15 quadrados, reconhecendo cores, texturas e objetos pequenos. Adapta-se mais rapidamente a claridade e escuridão moderadas. Cobertura, distância, neblina e movimento rápido ainda reduzem a leitura. Depois de vários minutos de foco extremo, surgem ardência e dor ocular.</p></div></section><section class="level-pane" data-pane="visao-apurada-1"><div class="level-symbol">III</div><div><span class="level-subtitle">Leitura de Movimento</span><p>A visão acompanha alvos rápidos e alterações corporais sutis em até 25 quadrados. O personagem identifica pontos frágeis aparentes, mecanismos expostos e trajetórias visíveis, sem descobrir fraquezas ocultas. Pode funcionar em baixa luminosidade quando existe luz residual. Clarões intensos e padrões ilusórios continuam capazes de sobrecarregar a percepção.</p></div></section><section class="level-pane" data-pane="visao-apurada-2"><div class="level-symbol">V</div><div><span class="level-subtitle">Precisão Óptica</span><p>O personagem alcança definição excepcional em até 35 quadrados, distinguindo objetos parcialmente ocultos e calculando trajetórias visíveis. Uma vez por confronto, concentra-se por 1 turno para analisar uma área e reduzir a vantagem de ocultação comum. A habilidade não vê através de materiais opacos, não revela invisibilidade perfeita e não impede cegueira causada por dano real.</p></div></section></div></div>
+  <footer class="card-footer">
+    <span>PRIVILÉGIO // EXPOSITOR DESCRITIVO // SEM MECÂNICA DE COMPRA</span>
+    
+  </footer>
+</article>
+</div>
+</section>
+</div>
+      <div class="empty-state" id="emptyState">Nenhum privilégio corresponde aos filtros atuais.</div>
+    </section>
+    <footer class="bottom-readout"><span><strong>AXIAL.OS</strong> // PRIVILÉGIOS INTEGRAIS</span><span>31 REGISTROS // 5 CATEGORIAS // ORDEM ALFABÉTICA</span></footer>
+  </div>
+</div>
+</main>
+</div>
+<script>
+const $=(selector,context=document)=>context.querySelector(selector);
+const $$=(selector,context=document)=>[...context.querySelectorAll(selector)];
+
+const sidebar=$('#sidebar');
+const overlay=$('#overlay');
+const mobileTrigger=$('#mobileTrigger');
+
+function setMenu(open){
+  sidebar.classList.toggle('is-open',open);
+  mobileTrigger.classList.toggle('is-open',open);
+  overlay.classList.toggle('is-visible',open);
+  mobileTrigger.setAttribute('aria-expanded',String(open));
+  document.body.style.overflow=open?'hidden':'';
+}
+mobileTrigger.addEventListener('click',()=>setMenu(!sidebar.classList.contains('is-open')));
+overlay.addEventListener('click',()=>setMenu(false));
+sidebar.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+
+const siteLogo=$('#siteLogo');
+const brandFallback=$('#brandFallback');
+siteLogo.addEventListener('error',()=>{
+  siteLogo.style.display='none';
+  brandFallback.style.display='block';
+});
+
+$$('.level-system').forEach(system=>{
+  const tabs=$$('.level-tab',system);
+  const panes=$$('.level-pane',system);
+  tabs.forEach(tab=>tab.addEventListener('click',()=>{
+    tabs.forEach(item=>{item.classList.remove('is-active');item.setAttribute('aria-selected','false')});
+    panes.forEach(pane=>pane.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    tab.setAttribute('aria-selected','true');
+    const pane=$(`[data-pane="${tab.dataset.tab}"]`,system);
+    if(pane)pane.classList.add('is-active');
+  }));
+});
+
+const state={filter:'all',query:''};
+const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+function applyFilters(){
+  const cards=$$('[data-card]');
+  let visible=0;
+  cards.forEach(card=>{
+    const categoryMatch=state.filter==='all'||card.dataset.category===state.filter;
+    const queryMatch=!state.query||normalize(card.dataset.search).includes(state.query);
+    const show=categoryMatch&&queryMatch;
+    card.dataset.hidden=String(!show);
+    if(show)visible++;
+  });
+  $$('[data-category-section]').forEach(section=>{
+    const sectionVisible=$$('[data-card]',section).some(card=>card.dataset.hidden!=='true');
+    section.dataset.hidden=String(!sectionVisible);
+  });
+  $('#resultsText').textContent=`${visible} registro${visible===1?'':'s'} visíve${visible===1?'l':'is'}`;
+  $('#emptyState').style.display=visible?'none':'block';
+}
+
+$('#searchInput').addEventListener('input',event=>{
+  state.query=normalize(event.target.value.trim());
+  applyFilters();
+});
+
+$$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+  $$('[data-filter]').forEach(item=>item.classList.remove('is-active'));
+  button.classList.add('is-active');
+  state.filter=button.dataset.filter;
+  applyFilters();
+}));
+
+const canvas=$('#network');
+const context=canvas.getContext('2d');
+let points=[];
+function resizeCanvas(){
+  const ratio=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio;
+  canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';
+  context.setTransform(ratio,0,0,ratio,0,0);
+  points=Array.from({length:Math.min(48,Math.floor(innerWidth/34))},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    vx:(Math.random()-.5)*.14,vy:(Math.random()-.5)*.14
+  }));
+}
+function drawNetwork(){
+  context.clearRect(0,0,innerWidth,innerHeight);
+  points.forEach((point,index)=>{
+    point.x+=point.vx;point.y+=point.vy;
+    if(point.x<0||point.x>innerWidth)point.vx*=-1;
+    if(point.y<0||point.y>innerHeight)point.vy*=-1;
+    context.fillStyle='rgba(103,231,255,.42)';
+    context.fillRect(point.x,point.y,1.2,1.2);
+    for(let i=index+1;i<points.length;i++){
+      const other=points[i];
+      const distance=Math.hypot(point.x-other.x,point.y-other.y);
+      if(distance<118){
+        context.strokeStyle=`rgba(239,31,55,${(1-distance/118)*.07})`;
+        context.beginPath();context.moveTo(point.x,point.y);context.lineTo(other.x,other.y);context.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(drawNetwork);
+}
+resizeCanvas();drawNetwork();addEventListener('resize',resizeCanvas);
+</script>
+</body>
+</html>
